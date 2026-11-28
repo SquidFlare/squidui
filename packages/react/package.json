@@ -4,7 +4,7 @@
   "description": "Accessible SquidUI React components",
   "type": "module",
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
+  "files": ["dist/index.js", "dist/index.d.ts", "dist/index.d.ts.map", "dist/button.js", "dist/button.d.ts", "dist/button.d.ts.map", "dist/input.js", "dist/input.d.ts", "dist/input.d.ts.map", "dist/label.js", "dist/label.d.ts", "dist/label.d.ts.map", "dist/card.js", "dist/card.d.ts", "dist/card.d.ts.map"],
   "peerDependencies": { "react": ">=18" },
   "dependencies": { "@squidui/core": "workspace:*" },
   "devDependencies": { "@types/react": "^19.0.0", "react": "^19.0.0" },

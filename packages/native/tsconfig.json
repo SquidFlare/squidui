@@ -2,5 +2,6 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": { "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext", "strict": true, "declaration": true, "declarationMap": true, "rootDir": "src", "outDir": "dist", "composite": true, "skipLibCheck": true },
   "references": [{ "path": "../core" }],
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
 }

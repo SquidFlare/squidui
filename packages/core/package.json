@@ -9,7 +9,7 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": ["dist/index.js", "dist/index.d.ts", "dist/index.d.ts.map", "dist/tokens.js", "dist/tokens.d.ts", "dist/tokens.d.ts.map", "dist/theme.js", "dist/theme.d.ts", "dist/theme.d.ts.map", "dist/i18n.js", "dist/i18n.d.ts", "dist/i18n.d.ts.map"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"

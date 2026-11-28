@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
 const registry: Record<string, string> = {
   button: `import type { ButtonHTMLAttributes, ReactNode } from "react";\n\nexport type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean; children?: ReactNode };\n\nexport function Button({ loading = false, disabled, children, ...props }: ButtonProps) {\n  return <button type="button" aria-busy={loading || undefined} disabled={disabled || loading} {...props}>{loading ? "Loading…" : children}</button>;\n}\n`,
   input: `import type { InputHTMLAttributes } from "react";\n\nexport type InputProps = InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean };\n\nexport function Input({ invalid = false, ...props }: InputProps) {\n  return <input aria-invalid={invalid || undefined} {...props} />;\n}\n`
+  ,
+  label: `import type { LabelHTMLAttributes, ReactNode } from "react";\n\nexport type LabelProps = LabelHTMLAttributes<HTMLLabelElement> & { children?: ReactNode };\n\nexport function Label({ children, ...props }: LabelProps) {\n  return <label {...props}>{children}</label>;\n}\n`,
+  card: `import type { HTMLAttributes, ReactNode } from "react";\n\nexport type CardProps = HTMLAttributes<HTMLElement> & { children?: ReactNode };\n\nexport function Card({ children, ...props }: CardProps) {\n  return <section {...props}>{children}</section>;\n}\n`
 };
 
 function fail(message: string): never { console.error(`squidui: ${message}`); process.exit(1); }
