@@ -45,6 +45,8 @@ pnpm build
 
 Fixtures de consumo ficam em `fixtures/web-vite` e `fixtures/expo`.
 
+A página de documentação local fica em `fixtures/docs`; execute `pnpm docs:dev` para abrir o catálogo, instalação npm, CLI copy-source e links para o source dos componentes.
+
 Guia de início: [`docs/getting-started.md`](docs/getting-started.md).
 
 O SDK ainda está em pré-publicação. A publicação npm só deve ocorrer após revisão, `npm pack --dry-run`, CI verde e autorização explícita.
