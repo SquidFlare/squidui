@@ -1,5 +1,13 @@
 # Getting started
 
+Para abrir a documentação local, mantenha este comando rodando em um terminal:
+
+```bash
+pnpm docs:dev
+```
+
+Acesse `http://127.0.0.1:4173/`.
+
 ## Web
 
 Depois de uma release npm autorizada:
