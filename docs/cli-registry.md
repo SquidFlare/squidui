@@ -14,6 +14,8 @@ pnpm dlx @squidui/cli diff button input
 pnpm dlx @squidui/cli doctor
 ```
 
+`init` cria `squidui.config.json` sem sobrescrever uma configuração existente. `list` mostra o catálogo local. `diff` informa quais arquivos estão presentes ou ausentes no destino. `doctor` verifica a raiz do projeto e o estado mínimo para instalação. Todos aceitam `--json`; operações de escrita aceitam `--dry-run`.
+
 `add` aceita múltiplos componentes e resolve o grafo de dependências. `--dir` define a pasta de destino; quando omitido, o CLI detecta a convenção do projeto ou solicita uma escolha. A operação deve ser idempotente e apresentar conflitos antes de qualquer substituição.
 
 ## Segurança e integridade
