@@ -22,6 +22,8 @@ pnpm dlx @squidui/cli doctor
 
 O catálogo fica em `packages/cli/registry`: `manifest.json` descreve cada componente, plataforma e versão do contrato; os arquivos TSX ficam ao lado como fontes copy-source. O pacote CLI inclui esse diretório para que uma instalação seja auditável e reproduzível sem buscar código remoto.
 
+`pnpm registry:check` valida o manifesto, os caminhos e a presença de todas as fontes antes do build/release.
+
 ## Segurança e integridade
 
 - `--dry-run` não escreve arquivos.

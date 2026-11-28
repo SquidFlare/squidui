@@ -11,7 +11,8 @@
     "cli": "node packages/cli/dist/index.js",
     "changeset": "changeset",
     "version:packages": "changeset version",
-    "release:check": "node scripts/release-check.mjs"
+    "release:check": "node scripts/release-check.mjs",
+    "registry:check": "node scripts/registry-check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
