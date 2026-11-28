@@ -14,4 +14,4 @@ Os pacotes possuem `publishConfig.access=public` e estão prontos para uma revis
 
 Use `pnpm changeset` para registrar cada mudança pública. Após revisão, `pnpm version:packages` atualiza versões e changelogs. A CI normal só valida; o comando de publicação deve ser executado separadamente por uma pessoa autorizada.
 
-A publicação deve ocorrer por workflow autenticado com provenance/OIDC quando disponível. Não usar token persistente no repositório e não executar `npm publish` como parte da CI normal.
+A publicação deve ocorrer somente por um processo manual, revisado e autenticado, com provenance/OIDC quando disponível. Não usar token persistente no repositório e não executar `npm publish` como parte da CI normal.
