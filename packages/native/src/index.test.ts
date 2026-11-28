@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getNativeButtonA11yProps } from "./index.js";
+import { getNativeButtonA11yProps } from "./contracts.js";
 
 describe("native accessibility contracts", () => {
   it("maps disabled and loading into native accessibility state", () => {

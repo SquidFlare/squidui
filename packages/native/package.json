@@ -4,8 +4,10 @@
   "description": "Platform contracts and native-friendly primitives for SquidUI",
   "type": "module",
   "publishConfig": { "access": "public" },
+  "peerDependencies": { "react": ">=18", "react-native": ">=0.74" },
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist/index.js", "dist/index.d.ts", "dist/index.d.ts.map"],
+  "files": ["dist/index.js", "dist/index.d.ts", "dist/index.d.ts.map", "dist/contracts.js", "dist/contracts.d.ts", "dist/contracts.d.ts.map", "dist/button.js", "dist/button.d.ts", "dist/button.d.ts.map", "dist/input.js", "dist/input.d.ts", "dist/input.d.ts.map"],
   "dependencies": { "@squidui/core": "workspace:*" },
+  "devDependencies": { "@types/react": "^19.0.0", "react": "^19.0.0" },
   "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" }
 }
