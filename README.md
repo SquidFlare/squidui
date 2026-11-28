@@ -35,3 +35,12 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
+
+## Pacotes do MVP
+
+- `@squidui/core`: tokens, temas e mensagens compartilháveis.
+- `@squidui/react`: Button e Input acessíveis para Web/Electron.
+- `@squidui/native`: contratos de acessibilidade e tema para a camada nativa.
+- `@squidui/cli`: instalação copy-source de múltiplos componentes.
+
+O SDK ainda está em pré-publicação. A publicação npm só deve ocorrer após revisão, `npm pack --dry-run`, CI verde e autorização explícita.
