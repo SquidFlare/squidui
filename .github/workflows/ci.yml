@@ -24,3 +24,11 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: npm pack --dry-run
+        working-directory: packages/core
+      - run: npm pack --dry-run
+        working-directory: packages/react
+      - run: npm pack --dry-run
+        working-directory: packages/native
+      - run: npm pack --dry-run
+        working-directory: packages/cli

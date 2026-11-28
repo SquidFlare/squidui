@@ -43,4 +43,6 @@ pnpm build
 - `@squidui/native`: contratos de acessibilidade e tema para a camada nativa.
 - `@squidui/cli`: instalação copy-source de múltiplos componentes.
 
+Fixtures de consumo ficam em `fixtures/web-vite` e `fixtures/expo`.
+
 O SDK ainda está em pré-publicação. A publicação npm só deve ocorrer após revisão, `npm pack --dry-run`, CI verde e autorização explícita.

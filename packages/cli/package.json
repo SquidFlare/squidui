@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Copy-source CLI for installing SquidUI components",
   "type": "module",
+  "publishConfig": { "access": "public" },
   "bin": { "squidui": "dist/index.js" },
   "files": ["dist/index.js", "dist/index.d.ts", "dist/index.d.ts.map", "registry"],
   "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" }

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Platform-agnostic SquidUI design tokens and contracts",
   "type": "module",
+  "publishConfig": { "access": "public" },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
