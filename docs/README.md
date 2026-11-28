@@ -11,6 +11,8 @@
 
 ## Componentes
 
+O catálogo e o status por plataforma estão em [`components/README.md`](components/README.md) e [`platforms.md`](platforms.md).
+
 Cada componente deve ter:
 
 - API TypeScript pequena e explícita;
