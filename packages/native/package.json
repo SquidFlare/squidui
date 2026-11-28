@@ -1,0 +1,10 @@
+{
+  "name": "@squidui/native",
+  "version": "0.1.0",
+  "description": "Platform contracts and native-friendly primitives for SquidUI",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "dependencies": { "@squidui/core": "workspace:*" },
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" }
+}

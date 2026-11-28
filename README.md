@@ -1,0 +1,37 @@
+# SquidUI
+
+Design system multiplataforma da SquidFlare, com componentes adicionados um por vez.
+
+## Estado atual
+
+A primeira fatia implementada é `@squidui/core`, sem dependências de DOM ou React. Ela fornece:
+
+- tokens semânticos tipados para web, Electron e React Native;
+- temas `light`, `dark` e `system`;
+- conversão para CSS custom properties;
+- mensagens básicas em inglês (`en`) e português do Brasil (`pt-BR`).
+
+## Direção do projeto
+
+O SquidUI seguirá um fluxo simples, inspirado na ideia de copy-source:
+
+1. escolher um componente;
+2. decidir sua aparência, estados e acessibilidade;
+3. implementar o componente web;
+4. documentar o uso;
+5. adicionar a implementação native quando fizer sentido.
+
+Não buscamos paridade total de componentes de uma vez. Cada componente será discutido e aprovado individualmente.
+
+## Tema e idioma
+
+O pacote core não altera o DOM. A camada web poderá aplicar as variáveis retornadas por `getThemeVariables("light")` ou `getThemeVariables("dark")` em um elemento raiz. Os componentes devem receber mensagens traduzidas ou usar `getMessages("en")` / `getMessages("pt-BR")`.
+
+## Desenvolvimento
+
+```bash
+pnpm install
+pnpm typecheck
+pnpm test
+pnpm build
+```

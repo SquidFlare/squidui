@@ -1,0 +1,30 @@
+# CLI e registry copy-source
+
+## Objetivo
+
+O `@squidui/cli` instala componentes SquidUI diretamente no projeto consumidor, mantendo o código local, legível, editável e sob controle de versão do consumidor. O fluxo deve ser familiar para usuários de ferramentas copy-source, mas com contratos e identidade próprios do SquidUI.
+
+## Comandos planejados
+
+```bash
+pnpm dlx @squidui/cli init
+pnpm dlx @squidui/cli add button input dialog --dir src/components/ui
+pnpm dlx @squidui/cli list
+pnpm dlx @squidui/cli diff button input
+pnpm dlx @squidui/cli doctor
+```
+
+`add` aceita múltiplos componentes e resolve o grafo de dependências. `--dir` define a pasta de destino; quando omitido, o CLI detecta a convenção do projeto ou solicita uma escolha. A operação deve ser idempotente e apresentar conflitos antes de qualquer substituição.
+
+## Segurança e integridade
+
+- `--dry-run` não escreve arquivos.
+- `--force` é obrigatório para substituir arquivos existentes.
+- Caminhos são validados contra traversal, links e destinos fora da raiz do projeto.
+- O registry usa JSON Schema versionado, namespace, plataforma, arquivos, dependências, peer dependencies, hashes, licença e versão mínima do CLI.
+- O CLI não executa scripts arbitrários do registry nem instala dependências sem apresentar o plano ao usuário.
+- Componentes e dependências incompatíveis devem falhar com mensagens acionáveis e sem deixar uma instalação parcial quando rollback for possível.
+
+## Critério de aceite
+
+Uma fixture limpa de Vite, Next.js, Electron e Expo deve conseguir instalar pelo menos três componentes em uma chamada, revisar os arquivos gerados, compilar e executar os testes correspondentes. Repetir o comando não deve duplicar ou corromper arquivos.

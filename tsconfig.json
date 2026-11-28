@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "references": [{ "path": "packages/core" }, { "path": "packages/react" }, { "path": "packages/native" }, { "path": "packages/cli" }]
+}

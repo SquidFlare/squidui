@@ -1,0 +1,9 @@
+{
+  "name": "@squidui/cli",
+  "version": "0.1.0",
+  "description": "Copy-source CLI for installing SquidUI components",
+  "type": "module",
+  "bin": { "squidui": "dist/index.js" },
+  "files": ["dist", "registry"],
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" }
+}
