@@ -8,9 +8,13 @@
     "build": "tsc -b",
     "test": "vitest run",
     "typecheck": "tsc -b --pretty false",
-    "cli": "node packages/cli/dist/index.js"
+    "cli": "node packages/cli/dist/index.js",
+    "changeset": "changeset",
+    "version:packages": "changeset version",
+    "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^26.6.11",
     "typescript": "^5.9.2",
     "vitest": "^3.2.7"
