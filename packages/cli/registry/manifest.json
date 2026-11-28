@@ -1,0 +1,6 @@
+{
+  "button": { "file": "button.tsx", "platform": "web", "version": 1 },
+  "input": { "file": "input.tsx", "platform": "web", "version": 1 },
+  "label": { "file": "label.tsx", "platform": "web", "version": 1 },
+  "card": { "file": "card.tsx", "platform": "web", "version": 1 }
+}

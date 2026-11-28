@@ -1,15 +1,12 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve, isAbsolute } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, relative, resolve, isAbsolute } from "node:path";
+import { fileURLToPath } from "node:url";
 
-type RegistryEntry = { file: string; source: string };
+type RegistryEntry = { file: string; platform: string; version: number };
 
-const registry: Record<string, RegistryEntry> = {
-  button: { file: "button.tsx", source: `import type { ButtonHTMLAttributes, ReactNode } from "react";\n\nexport type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean; children?: ReactNode };\n\nexport function Button({ loading = false, disabled, children, ...props }: ButtonProps) {\n  return <button type="button" aria-busy={loading || undefined} disabled={disabled || loading} {...props}>{loading ? "Loading…" : children}</button>;\n}\n` },
-  input: { file: "input.tsx", source: `import type { InputHTMLAttributes } from "react";\n\nexport type InputProps = InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean };\n\nexport function Input({ invalid = false, ...props }: InputProps) {\n  return <input aria-invalid={invalid || undefined} {...props} />;\n}\n` },
-  label: { file: "label.tsx", source: `import type { LabelHTMLAttributes, ReactNode } from "react";\n\nexport type LabelProps = LabelHTMLAttributes<HTMLLabelElement> & { children?: ReactNode };\n\nexport function Label({ children, ...props }: LabelProps) {\n  return <label {...props}>{children}</label>;\n}\n` },
-  card: { file: "card.tsx", source: `import type { HTMLAttributes, ReactNode } from "react";\n\nexport type CardProps = HTMLAttributes<HTMLElement> & { children?: ReactNode };\n\nexport function Card({ children, ...props }: CardProps) {\n  return <section {...props}>{children}</section>;\n}\n` }
-};
+const registryRoot = fileURLToPath(new URL("../registry/", import.meta.url));
+const registry = JSON.parse(readFileSync(join(registryRoot, "manifest.json"), "utf8")) as Record<string, RegistryEntry>;
 
 const args = process.argv.slice(2);
 const command = args[0];
@@ -66,7 +63,7 @@ function runAdd(root: string): void {
   else changes.forEach((change) => console.log(`${dryRun ? "create" : "created"} ${change.target}`));
   if (dryRun) return;
   mkdirSync(targetDirectory, { recursive: true });
-  selected.forEach(([, entry]) => writeFileSync(join(targetDirectory, entry.file), entry.source, "utf8"));
+  selected.forEach(([, entry]) => writeFileSync(join(targetDirectory, entry.file), readFileSync(join(registryRoot, entry.file), "utf8"), "utf8"));
 }
 
 function runInit(root: string): void {
