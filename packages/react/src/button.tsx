@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { getThemeVariables } from "../../core/dist/index.js";
+import { getThemeVariables } from "@squidui/core";
 
 export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive";
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

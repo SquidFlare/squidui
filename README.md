@@ -45,4 +45,6 @@ pnpm build
 
 Fixtures de consumo ficam em `fixtures/web-vite` e `fixtures/expo`.
 
+Guia de início: [`docs/getting-started.md`](docs/getting-started.md).
+
 O SDK ainda está em pré-publicação. A publicação npm só deve ocorrer após revisão, `npm pack --dry-run`, CI verde e autorização explícita.

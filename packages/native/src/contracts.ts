@@ -1,4 +1,4 @@
-import type { ThemeTokens } from "../../core/dist/index.js";
+import type { ThemeTokens } from "@squidui/core";
 
 export type NativeButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive";
 export type NativeButtonProps = { variant?: NativeButtonVariant; disabled?: boolean; loading?: boolean; accessibilityLabel?: string };
