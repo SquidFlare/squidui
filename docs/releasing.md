@@ -15,3 +15,19 @@ Os pacotes possuem `publishConfig.access=public` e estão prontos para uma revis
 Use `pnpm changeset` para registrar cada mudança pública. Após revisão, `pnpm version:packages` atualiza versões e changelogs. A CI normal só valida; o comando de publicação deve ser executado separadamente por uma pessoa autorizada.
 
 A publicação deve ocorrer somente por um processo manual, revisado e autenticado, com provenance/OIDC quando disponível. Não usar token persistente no repositório e não executar `npm publish` como parte da CI normal.
+
+## Script local seguro
+
+Copie `.env.example` para `.env` e preencha `NPM_TOKEN` somente localmente. O arquivo `.env` é ignorado pelo Git e pelo Docker:
+
+```bash
+pnpm npm:publish
+```
+
+Esse comando executa `dry-run` por padrão. A publicação real exige as duas flags explícitas:
+
+```bash
+pnpm npm:publish -- --publish --confirm-npm-publish
+```
+
+O token é carregado sem ser impresso, usado por uma configuração npm temporária e removido ao final.

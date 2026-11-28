@@ -13,6 +13,7 @@
     "version:packages": "changeset version",
     "release:check": "node scripts/release-check.mjs",
     "registry:check": "node scripts/registry-check.mjs"
+    ,"npm:publish": "node scripts/npm-publish.mjs"
     ,"docs:dev": "pnpm --filter squidui-docs dev --host 0.0.0.0"
     ,"docs:build": "pnpm --filter squidui-docs build"
   },
