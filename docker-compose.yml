@@ -1,7 +1,6 @@
 services:
   squidui:
     container_name: squidui
-    image: squidflare/squidui:latest
     build:
       context: .
       dockerfile: Dockerfile
