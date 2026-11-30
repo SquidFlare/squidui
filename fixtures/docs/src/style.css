@@ -394,3 +394,5 @@ button { font: revert-layer; }
 .component-example-preview { justify-content: center; }
 .component-example-preview .example-form { margin-inline: auto; }
 .component-example-preview .example-structure { margin-inline: auto; }
+.locale-picker select { min-width: 82px; padding-inline: 8px; text-align: center; text-align-last: center; }
+.locale-picker select option { text-align: center; }
