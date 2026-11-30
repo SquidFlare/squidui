@@ -398,6 +398,21 @@ button { font: revert-layer; }
 .locale-picker select option { text-align: center; }
 [data-theme="dark"] .version-picker select { background: var(--soft); border-color: var(--line); color: var(--ink); }
 
+/* Custom select surface: never hand the documentation UI back to the browser chrome. */
+.squid-select { display: inline-flex; position: relative; }
+.squid-select > select[hidden] { display: none !important; }
+.squid-select-trigger { align-items: center; background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); cursor: pointer; display: inline-flex; font: inherit; justify-content: center; min-height: 36px; min-width: 82px; padding: 7px 28px 7px 11px; position: relative; text-align: center; white-space: nowrap; }
+.squid-select-trigger::after { border-bottom: 1px solid currentColor; border-right: 1px solid currentColor; content: ""; height: 6px; margin-top: -4px; position: absolute; right: 11px; top: 50%; transform: rotate(45deg); width: 6px; }
+.squid-select.is-open .squid-select-trigger { border-color: var(--blue); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 22%, transparent); }
+.squid-select-menu { background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 16px 35px rgba(0,0,0,.22); display: grid; gap: 3px; min-width: 100%; padding: 5px; position: absolute; right: 0; top: calc(100% + 7px); z-index: 30; }
+.squid-select-menu[hidden] { display: none; }
+.squid-select-option { background: transparent; border: 0; border-radius: 5px; color: var(--ink); cursor: pointer; font: inherit; min-height: 34px; padding: 8px 10px; text-align: left; white-space: nowrap; }
+.squid-select-option:hover, .squid-select-option:focus-visible, .squid-select-option[aria-selected="true"] { background: var(--soft); color: var(--blue); outline: 0; }
+.version-picker .squid-select-trigger { background: var(--accent); border-color: transparent; border-radius: 20px; color: #48531c; font-family: var(--mono); font-size: 10px; min-height: 28px; min-width: 78px; padding: 5px 23px 5px 9px; }
+.version-picker .squid-select-trigger::after { right: 9px; }
+.locale-picker .squid-select-trigger { font-family: var(--mono); font-size: 9px; min-height: 42px; }
+[data-theme="dark"] .version-picker .squid-select-trigger { background: var(--soft); border-color: var(--line); color: var(--ink); }
+
 /* Keep primary calls readable in both themes. */
 .primary-action { background: var(--squid-color-primary); color: var(--squid-color-primary-foreground); }
 .primary-action span, .card-link span { color: inherit; }

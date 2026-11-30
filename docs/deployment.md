@@ -4,6 +4,7 @@
 
 - `main` is the continuously updated branch. Changes are validated by CI.
 - `prod` is the promotion branch. Only pushes to `prod` trigger the Portainer webhook.
+- `main` is the GitHub default branch. Promote the tested `main` commit to `prod` only when publishing a release.
 
 ## Portainer
 
@@ -23,7 +24,7 @@ The service and container name are intentionally fixed as `squidui`; Compose wil
 
 In Portainer, use the repository/stack deployment action that performs a build or recreate from the Compose file. Do not use “Pull and redeploy” for this source-built stack unless a registry image is introduced later.
 
-The default port is `8080`, so the site is available at `http://HOST:8080/`. Change the host-side port in the stack if another service already uses it.
+The container listens on port `3000` and declares it with Compose `expose`; it does not publish a host port. Route your reverse proxy or ingress to `squidui:3000` over `core_network`. This keeps the service private to the shared Docker network instead of exposing `8080:80` on the host.
 
 The GitHub Actions workflow expects a GitHub Actions repository secret named `PORTAINER_WEB_HOOK`. The webhook value is never stored in the repository or in the Compose file.
 
