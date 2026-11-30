@@ -388,3 +388,9 @@ button { font: revert-layer; }
 .example-code-toggle:hover { background: var(--soft); }
 .example-code-shell.is-expanded .example-code-panel { max-height: none; overflow: visible; }
 .example-code-shell.is-expanded .example-code-toggle { border-radius: 0; border-width: 1px 0 0; display: block; left: 0; position: relative; top: auto; transform: none; width: 100%; }
+
+/* Keep every example self-contained and visually centered at every width. */
+.locale-picker select { text-align: center; text-align-last: center; }
+.component-example-preview { justify-content: center; }
+.component-example-preview .example-form { margin-inline: auto; }
+.component-example-preview .example-structure { margin-inline: auto; }
