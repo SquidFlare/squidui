@@ -11,6 +11,8 @@ import { Separator } from "./separator.js";
 import { Skeleton } from "./skeleton.js";
 import { Switch } from "./switch.js";
 import { Tabs } from "./tabs.js";
+import { Carousel } from "./carousel.js";
+import { Chart } from "./chart.js";
 import { cn } from "./cn.js";
 
 describe("SquidUI React MVP components", () => {
@@ -38,6 +40,10 @@ describe("SquidUI React MVP components", () => {
     expect(Skeleton({}).props["aria-hidden"]).toBe("true");
     expect(Alert({ children: "Heads up" }).props.role).toBe("alert");
     expect(createElement(Tabs, { items: [{ value: "one", label: "One", content: "Content" }] }).type).toBe(Tabs);
+    expect(createElement(Carousel, { items: ["One", "Two"] }).type).toBe(Carousel);
+    expect(Chart({ data: [{ label: "Mon", value: 12 }] }).type).toBe("div");
+    expect(Chart({ type: "donut", data: [{ label: "Web", value: 64 }, { label: "Native", value: 36 }] }).props.className).toContain("squid-chart-donut");
+    expect(Chart({ type: "bar", data: [{ label: "A", value: 4 }] }).props.className).toContain("squid-chart-bar");
   });
 
   it("merges Tailwind utility classes with consumer overrides", () => {

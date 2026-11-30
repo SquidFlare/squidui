@@ -4,6 +4,7 @@ import { join, relative, resolve, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
 type RegistryEntry = { file: string; platform: string; version: number };
+type SquidUIConfig = { componentDir: string; alias: string; utils: string; registryVersion: number };
 
 const registryRoot = fileURLToPath(new URL("../registry/", import.meta.url));
 const registry = JSON.parse(readFileSync(join(registryRoot, "manifest.json"), "utf8")) as Record<string, RegistryEntry>;
@@ -26,8 +27,15 @@ function fail(message: string): never {
 function jsonMode(): boolean { return args.includes("--json"); }
 function projectRoot(): string { return resolve(flag("--root") ?? process.cwd()); }
 
+function projectConfig(root: string): SquidUIConfig {
+  const configPath = join(root, "squidui.config.json");
+  if (!existsSync(configPath)) return { componentDir: "src/components/ui", alias: "@/components/ui", utils: "@/components/ui/squidui-utils", registryVersion: 1 };
+  try { return { ...{ componentDir: "src/components/ui", alias: "@/components/ui", utils: "@/components/ui/squidui-utils", registryVersion: 1 }, ...JSON.parse(readFileSync(configPath, "utf8")) } as SquidUIConfig; }
+  catch { fail(`configuração inválida: ${configPath}`); }
+}
+
 function destination(root: string): string {
-  const target = resolve(root, flag("--dir") ?? "src/components/ui");
+  const target = resolve(root, flag("--dir") ?? projectConfig(root).componentDir);
   const outside = relative(root, target);
   if (outside === ".." || outside.startsWith(`..${process.platform === "win32" ? "\\" : "/"}`) || isAbsolute(outside)) fail("--dir precisa permanecer dentro da raiz do projeto");
   return target;
@@ -71,9 +79,22 @@ function runAdd(root: string): void {
 function runInit(root: string): void {
   const config = join(root, "squidui.config.json");
   if (existsSync(config) && !args.includes("--force")) fail(`configuração já existe: ${config}`);
-  const content = `${JSON.stringify({ componentDir: "src/components/ui", registryVersion: 1 }, null, 2)}\n`;
+  const content = `${JSON.stringify({ componentDir: "src/components/ui", alias: "@/components/ui", utils: "@/components/ui/squidui-utils", registryVersion: 1 }, null, 2)}\n`;
   if (!args.includes("--dry-run")) writeFileSync(config, content, "utf8");
   console.log(`${args.includes("--dry-run") ? "create" : "created"} ${config}`);
+  const tsconfig = ["tsconfig.json", "jsconfig.json"].map((file) => join(root, file)).find((file) => existsSync(file));
+  if (tsconfig) {
+    try {
+      const source = JSON.parse(readFileSync(tsconfig, "utf8")) as { compilerOptions?: { baseUrl?: string; paths?: Record<string, string[]> } };
+      source.compilerOptions ??= {};
+      source.compilerOptions.baseUrl ??= ".";
+      source.compilerOptions.paths = { ...(source.compilerOptions.paths ?? {}), "@/*": ["./src/*"] };
+      if (!args.includes("--dry-run")) writeFileSync(tsconfig, `${JSON.stringify(source, null, 2)}\n`, "utf8");
+      console.log(`${args.includes("--dry-run") ? "update" : "updated"} ${tsconfig}: @/* -> ./src/*`);
+    } catch { console.log(`could not update ${tsconfig}; add @/* -> ./src/* manually`); }
+  } else {
+    console.log("no tsconfig.json or jsconfig.json found; configure @/* -> ./src/* in your bundler");
+  }
 }
 
 function runList(): void {

@@ -27,3 +27,7 @@ export { Tabs } from "./tabs.js";
 export type { TabsProps, TabItem } from "./tabs.js";
 export { Dialog } from "./dialog.js";
 export type { DialogProps } from "./dialog.js";
+export { Carousel } from "./carousel.js";
+export type { CarouselProps } from "./carousel.js";
+export { Chart } from "./chart.js";
+export type { ChartPoint, ChartProps, ChartType } from "./chart.js";

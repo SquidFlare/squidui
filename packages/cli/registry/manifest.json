@@ -12,5 +12,7 @@
   "alert": { "file": "alert.tsx", "platform": "web", "version": 1 },
   "tooltip": { "file": "tooltip.tsx", "platform": "web", "version": 1 },
   "tabs": { "file": "tabs.tsx", "platform": "web", "version": 1 },
-  "dialog": { "file": "dialog.tsx", "platform": "web", "version": 1 }
+  "dialog": { "file": "dialog.tsx", "platform": "web", "version": 1 },
+  "carousel": { "file": "carousel.tsx", "platform": "web", "version": 1 },
+  "chart": { "file": "chart.tsx", "platform": "web", "version": 1 }
 }

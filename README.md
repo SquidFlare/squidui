@@ -14,6 +14,8 @@ npx squidui add button input label card --dir src/components/ui
 
 You can install multiple components in one command. Generated files belong to your project and are safe to customize.
 
+After `npx squidui init`, generated files use the shadcn-style source layout `src/components/ui`. Configure the `@/*` alias to resolve to `src/*`, then import local components as `@/components/ui/button`.
+
 The equivalent commands for other package managers are:
 
 ```bash

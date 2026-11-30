@@ -10,6 +10,14 @@ npx squidui init
 npx squidui add button input label card --dir src/components/ui
 ```
 
+`init` records the default copy-source directory as `src/components/ui` and the import alias as `@/components/ui`. Configure `@/*` to resolve to `src/*` in the app's TypeScript/bundler config, then import generated files like this:
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
+
+The `@` entry is a TypeScript/bundler path alias, not an operating-system symlink. This keeps the same import contract on Windows, macOS, Linux, Vite, Next.js, and Expo.
+
 The CLI installs source files into your project. Tailwind CSS v4 is required for the generated Web source. The command above was verified against `@squidflare/squidui@0.0.2` in a clean npm project.
 
 ### Other package managers

@@ -417,6 +417,82 @@ button { font: revert-layer; }
 .primary-action { background: var(--squid-color-primary); color: var(--squid-color-primary-foreground); }
 .primary-action span, .card-link span { color: inherit; }
 
+/* The home page leads with living component previews, then points to installation. */
+.component-gallery-mount { display: block; }
+.docs-app > .layout { display: block; }
+.docs-app > .layout > .sidebar,
+.docs-app > .layout > .toc { display: none; }
+.docs-app > .layout > .content { border: 0; max-width: none; padding-inline: clamp(22px, 6vw, 96px); }
+.docs-app > .layout > .content > #installation,
+.docs-app > .layout > .content > #components,
+.docs-app > .layout > .content > #native,
+.docs-app > .layout > .content > #cli,
+.docs-app > .layout > .content > .site-footer { display: none; }
+.docs-app .component-gallery-mount { margin-inline: auto; max-width: 1280px; }
+.docs-app .component-gallery { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 56px; }
+.docs-app .component-gallery .section-title-row { align-items: end; }
+.docs-app > .layout > .content { padding-top: 24px; }
+.docs-app .breadcrumbs,
+.docs-app .intro-note { display: none; }
+.docs-app .hero { border-bottom: 0; margin-inline: auto; max-width: 900px; padding: 72px 0 42px; text-align: center; }
+.docs-app .hero-kicker { justify-content: center; }
+.docs-app .hero-copy { margin-inline: auto; max-width: 610px; }
+.docs-app .hero-actions { justify-content: center; }
+.docs-app .component-gallery { margin-top: 0; padding-top: 34px; }
+.docs-app .component-gallery { border-top: 0; padding-top: 20px; }
+.docs-app .component-gallery > .section-eyebrow,
+.docs-app .component-gallery > .section-title-row { display: none; }
+.docs-app .component-gallery .section-title-row { display: block; text-align: center; }
+.docs-app .component-gallery > .section-title-row { display: none !important; }
+.docs-app .component-gallery .section-title-row p { margin-inline: auto; max-width: 560px; }
+.docs-app .component-gallery .section-title-row .text-action { display: inline-block; margin-top: 16px; }
+.home-component-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
+.home-component-card { background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
+.home-component-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.home-component-heading { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 12px 13px; }
+.home-component-heading strong { font-size: 12px; }
+.home-component-heading span { color: var(--muted); font-family: var(--mono); font-size: 8px; }
+.home-component-preview { align-items: center; display: flex; justify-content: center; min-height: 142px; padding: 18px 14px; }
+.home-component-preview > * { max-width: 100%; }
+.home-preview-stack { display: grid; gap: 8px; width: 100%; }
+.home-preview-inline { align-items: center; display: inline-flex; gap: 8px; font-size: 11px; }
+.home-preview-card .squid-card, .home-preview-carousel .squid-carousel, .home-preview-chart .squid-chart { width: 100%; }
+.home-preview-alert .squid-alert { width: 100%; }
+.home-preview-tabs .squid-tabs { width: 100%; }
+.home-preview-dialog .squid-button, .home-preview-tooltip .squid-button { white-space: nowrap; }
+.squid-carousel { display: grid; gap: 10px; width: 100%; }
+.squid-carousel-viewport { min-height: 64px; }
+.squid-carousel-controls { align-items: center; display: flex; gap: 8px; justify-content: flex-end; }
+.squid-carousel-controls button { align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 5px; color: var(--ink); cursor: pointer; display: inline-flex; font-size: 16px; height: 28px; justify-content: center; width: 28px; }
+.squid-carousel-controls span { color: var(--muted); font-family: var(--mono); font-size: 9px; }
+.squid-chart { display: grid; gap: 8px; width: 100%; }
+.squid-chart svg { height: 84px; overflow: visible; width: 100%; }
+.squid-chart-labels { display: flex; gap: 6px; justify-content: space-between; }
+.squid-chart-labels span { display: grid; gap: 2px; }
+.squid-chart-labels b, .squid-chart-labels small { color: var(--muted); font-family: var(--mono); font-size: 8px; font-weight: 400; }
+.squid-chart-labels small { color: var(--ink); }
+.squid-chart-bars { align-items: end; display: flex; gap: 8px; height: 84px; justify-content: space-between; }
+.squid-chart-bars span { border-radius: 4px 4px 2px 2px; display: block; flex: 1; min-height: 6px; }
+.squid-chart-donut { aspect-ratio: 1; border-radius: 50%; max-width: 112px; position: relative; width: 100%; }
+.squid-chart-donut::after { background: var(--squid-color-surface); border-radius: 50%; content: ""; inset: 25%; position: absolute; }
+.squid-chart-pie .squid-chart-donut::after { display: none; }
+.squid-chart-center { align-items: center; display: flex; font-family: var(--mono); font-size: 10px; inset: 0; justify-content: center; position: absolute; z-index: 1; }
+.squid-chart-labels span { align-items: center; display: flex; gap: 4px; }
+.squid-chart-labels i { border-radius: 50%; display: inline-block; height: 5px; width: 5px; }
+.home-chart-showcase { display: grid; gap: 8px; width: 100%; }
+.home-chart-heading { align-items: center; display: flex; justify-content: space-between; }
+.home-chart-heading strong { font-size: 11px; }
+.home-chart-heading span { color: var(--primary); font-family: var(--mono); font-size: 9px; }
+.home-chart-mini-row { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+.home-preview-chart { min-height: 176px; }
+.chart-example-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+.chart-example-grid > div { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 8px; min-width: 0; padding: 10px; }
+.chart-example-grid .squid-chart-donut { margin: 4px auto; max-width: 88px; }
+@media (max-width: 560px) { .chart-example-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .home-component-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .home-component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-component-preview { min-height: 128px; padding-inline: 11px; } }
+@media (max-width: 480px) { .home-component-grid { grid-template-columns: 1fr; } }
+
 /* Installation cards keep readable foregrounds in both themes. */
 .install-card.featured { background: var(--squid-color-primary); border-color: var(--squid-color-primary); color: var(--squid-color-primary-foreground); }
 .install-card.featured .card-meta, .install-card.featured p { color: color-mix(in srgb, var(--squid-color-primary-foreground) 72%, transparent); }
