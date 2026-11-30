@@ -8,5 +8,7 @@ dist/
 **/dist/
 .git/
 .github/
+.codex-attachments/
+.playwright-mcp/
 .tmp-*/
 *.tgz
