@@ -406,7 +406,7 @@ button { font: revert-layer; }
   .site-header .header-center { display: flex; gap: 0; margin-left: 0; }
   .site-header .header-center > a { display: none; }
   .site-header .header-center > .version, .site-header .header-center > .version-picker { display: inline-flex; }
-  .site-header .version-picker select { max-width: 78px; min-width: 0; padding-inline: 7px; }
+  .site-header .version-picker select { max-width: 86px; min-width: 78px; padding-inline: 7px; white-space: nowrap; }
   .site-header .header-actions { gap: 7px; }
   .component-page-layout { position: relative; }
   .component-page-layout > .component-sidebar { background: var(--squid-color-background); border-right: 1px solid var(--line); display: none; height: calc(100vh - 68px); left: 0; overflow-y: auto; padding: 27px 20px; position: fixed; top: 68px; width: min(280px, calc(100vw - 24px)); z-index: 12; }
