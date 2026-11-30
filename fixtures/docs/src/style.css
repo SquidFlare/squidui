@@ -402,6 +402,13 @@ button { font: revert-layer; }
 .primary-action { background: var(--squid-color-primary); color: var(--squid-color-primary-foreground); }
 .primary-action span, .card-link span { color: inherit; }
 
+/* Installation cards keep readable foregrounds in both themes. */
+.install-card.featured { background: var(--squid-color-primary); border-color: var(--squid-color-primary); color: var(--squid-color-primary-foreground); }
+.install-card.featured .card-meta, .install-card.featured p { color: color-mix(in srgb, var(--squid-color-primary-foreground) 72%, transparent); }
+.install-card.featured .card-icon { background: var(--squid-color-primary-foreground); color: var(--squid-color-primary); }
+.install-card .cli-icon { color: #25302e; }
+.package-tab.active { background: var(--squid-color-primary); color: var(--squid-color-primary-foreground); }
+
 @media (max-width: 1050px) {
   .site-header .header-center { display: flex; gap: 0; margin-left: 0; }
   .site-header .header-center > a { display: none; }
