@@ -1,25 +1,22 @@
-# Fase 0 — Bootstrap e decisões
+# Phase 0 — Bootstrap and decisions
 
-## Estado
+## Status
 
-- [x] Scaffold monorepo pnpm e pacote `@squidui/core` existente.
-- [x] Tokens semânticos light/dark e helpers de tema.
-- [x] Mensagens base em `en` e `pt-BR`.
-- [x] Testes unitários iniciais.
-- [x] Instruções locais de agentes.
-- [x] Índice de ADRs.
-- [ ] Definir licença OSS e arquivo `LICENSE`.
-- [ ] Adicionar lint e formatação.
-- [ ] Adicionar CI para typecheck, testes e build.
-- [ ] Criar playgrounds Web e Expo.
-- [ ] Aceitar ADRs de styling, native, bundling, docs e registry.
-- [ ] Definir contrato do CLI copy-source e registry versionado.
-- [ ] Criar fixture de instalação múltipla com componentes legíveis/editáveis.
-- [ ] Definir template obrigatório da documentação de cada componente.
+- [x] pnpm monorepo scaffold and existing `@squidui/core` package.
+- [x] Semantic light/dark tokens and theme helpers.
+- [x] Base messages in English, Brazilian Portuguese, and Simplified Chinese.
+- [x] Initial unit tests.
+- [x] Agent and contributor instructions.
+- [x] ADR index.
+- [ ] Define the OSS license and add `LICENSE`.
+- [ ] Add linting and formatting.
+- [x] Add CI for typecheck, tests, and build.
+- [x] Create Web and Expo playgrounds.
+- [ ] Accept styling, native, bundling, docs, and registry ADRs.
+- [x] Define the copy-source CLI and versioned registry contract.
+- [x] Create a multi-component installation fixture.
+- [x] Define the required documentation template for each component.
 
-## Critério de saída
+## Exit criteria
 
-O bootstrap estará concluído quando typecheck, testes e build passarem localmente, os ADRs iniciais tiverem decisões revisadas e existirem exemplos mínimos Web e Expo que consumam o core sem dependências implícitas.
-
-Este checklist não autoriza publicação npm, release, tag ou deploy.
-
+Bootstrap is complete when typecheck, tests, and build pass locally, initial ADRs have been reviewed, and minimal Web and Expo examples consume core without implicit dependencies.

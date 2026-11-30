@@ -1,10 +1,10 @@
-# Catálogo de componentes
+# Component catalog
 
-| Componente | Web/Electron | React Native | Status | Documentação |
+| Component | Web/Electron | React Native | Status | Documentation |
 | --- | --- | --- | --- | --- |
-| Button | disponível | disponível | MVP | [Web](button.md), [Native](native.md) |
-| Input | disponível | disponível | MVP | [Web](input.md), [Native](native.md) |
-| Label | disponível | via Text/label nativo em evolução | experimental | [Web](input.md) |
-| Card | disponível | planejado | MVP Web | [Web](card.md) |
+| Button | available | available | MVP | [Web](button.md), [Native](native.md) |
+| Input | available | available | MVP | [Web](input.md), [Native](native.md) |
+| Label | available | evolving through native text/label | experimental | [Web](input.md) |
+| Card | available | planned | MVP Web | [Web](card.md) |
 
-“Disponível” significa que existe código compilável e contrato testado na camada indicada. Compatibilidade com versões específicas de React, React Native, Expo, Vite, Next e Electron ainda deve ser validada pela matriz do consumidor.
+“Available” means that compilable code and a tested contract exist for the indicated platform. Compatibility with specific React, React Native, Expo, Vite, Next.js, or Electron versions still requires consumer-matrix validation.

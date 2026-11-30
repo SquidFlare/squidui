@@ -1,11 +1,11 @@
 # Card
 
-`Card` é um contêiner semântico para agrupar conteúdo relacionado. Ele não impõe layout interno nem comportamento interativo.
+`Card` is a semantic container for related content. It does not impose internal layout or interactive behavior.
 
 ```tsx
 import { Card } from "@squidui/react";
 
 <Card aria-labelledby="profile-title">
-  <h2 id="profile-title">Perfil</h2>
+  <h2 id="profile-title">Profile</h2>
 </Card>
 ```

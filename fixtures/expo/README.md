@@ -1,8 +1,8 @@
-# Fixture Expo
+# Expo fixture
 
-Esta fixture descreve o consumo mínimo do pacote `@squidui/native` em Expo. A implementação nativa concreta será adicionada quando a matriz Expo/React Native for fixada; os tokens e contratos de acessibilidade já são compartilháveis.
+This fixture describes the minimum consumption of `@squidui/native` in Expo. The concrete Native implementation will evolve as the Expo/React Native matrix is finalized; shared tokens and accessibility contracts are already available.
 
-O exemplo executável está em `App.tsx` e usa `Button` e `Input` nativos.
+The executable example is in `App.tsx` and uses native `Button` and `Input`.
 
 ```tsx
 import { getNativeButtonA11yProps } from "@squidui/native";
@@ -10,4 +10,4 @@ import { getNativeButtonA11yProps } from "@squidui/native";
 const accessibility = getNativeButtonA11yProps({ loading: isSaving });
 ```
 
-A fixture não adiciona Expo ao workspace principal para manter a instalação do MVP pequena.
+Expo is not added to the main workspace to keep the MVP installation small.

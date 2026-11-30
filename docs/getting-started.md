@@ -1,22 +1,40 @@
 # Getting started
 
-Para abrir a documentação local, mantenha este comando rodando em um terminal:
+## From npm
+
+Install the SquidUI CLI in an existing application:
 
 ```bash
+npm install --save-dev @squidflare/squidui
+npx squidui init
+npx squidui add button input label card --dir src/components/ui
+```
+
+The CLI installs source files into your project. Tailwind CSS v4 is required for Web components.
+
+## From GitHub
+
+Use the repository when developing SquidUI or running the documentation:
+
+```bash
+git clone https://github.com/SquidFlare/squidui.git
+cd squidui
+corepack enable
+pnpm install
 pnpm docs:dev
 ```
 
-Acesse `http://127.0.0.1:4173/`.
+Open `http://127.0.0.1:4173/`.
 
-## Web
+## Web packages
 
-Depois de uma release npm autorizada, instale o SDK Web com Tailwind CSS v4:
+For workspace development, install the Web dependencies:
 
 ```bash
 pnpm add @squidui/core @squidui/react react tailwindcss @tailwindcss/vite
 ```
 
-No CSS global do projeto consumidor:
+Import the stylesheet globally:
 
 ```css
 @import "@squidui/react/tailwind.css";
@@ -25,17 +43,23 @@ No CSS global do projeto consumidor:
 ```tsx
 import { Button, Input, Label } from "@squidui/react";
 
-<Label htmlFor="name">Nome</Label>
-<Input id="name" />
-<Button>Continuar</Button>
+export function ProfileForm() {
+  return (
+    <form>
+      <Label htmlFor="name">Name</Label>
+      <Input id="name" />
+      <Button>Continue</Button>
+    </form>
+  );
+}
 ```
 
-Todos os componentes aceitam `className` e usam `cn` para combinar classes Tailwind, mantendo os overrides do projeto consumidor previsíveis:
+All Web components accept `className` and merge Tailwind classes through `cn`:
 
 ```tsx
 import { Button, cn } from "@squidui/react";
 
-<Button className={cn("w-full", "sm:w-auto")}>Continuar</Button>
+<Button className={cn("w-full", "sm:w-auto")}>Continue</Button>;
 ```
 
 ## Native / Expo
@@ -47,17 +71,15 @@ pnpm add @squidui/core @squidui/native react react-native
 ```tsx
 import { Button, Input } from "@squidui/native";
 
-<Input accessibilityLabel="E-mail" />
-<Button onPress={submit}>Continuar</Button>
+<Input accessibilityLabel="Email" />
+<Button onPress={submit}>Continue</Button>
 ```
 
-## Copy-source
-
-Para manter o código no projeto consumidor, o Tailwind continua obrigatório:
+## Validation
 
 ```bash
-pnpm dlx @squidflare/squidui init
-pnpm dlx @squidflare/squidui add button input label card --dir src/components/ui
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm docs:build
 ```
-
-Os arquivos gerados são locais, legíveis e editáveis. O CLI inclui `squidui-utils.ts` com a função `cn` e não sobrescreve conflitos sem `--force` explícito.

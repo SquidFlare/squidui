@@ -1,54 +1,73 @@
 # SquidUI
 
-Design system multiplataforma da SquidFlare, com componentes adicionados um por vez.
+SquidUI is an open-source, Tailwind CSS v4 UI system by SquidFlare. It provides accessible React components, React Native contracts, design tokens, and a copy-source CLI inspired by the workflow of shadcn/ui.
 
-## Estado atual
+## Install from npm
 
-A primeira fatia implementada é `@squidui/core`, sem dependências de DOM ou React. Ela fornece:
-
-- tokens semânticos tipados para web, Electron e React Native;
-- temas `light`, `dark` e `system`;
-- conversão para CSS custom properties;
-- mensagens básicas em inglês (`en`), português do Brasil (`pt-BR`) e chinês simplificado (`zh-CN`).
-
-## Direção do projeto
-
-O SquidUI seguirá um fluxo simples, inspirado na ideia de copy-source:
-
-1. escolher um componente;
-2. decidir sua aparência, estados e acessibilidade;
-3. implementar o componente web;
-4. documentar o uso;
-5. adicionar a implementação native quando fizer sentido.
-
-Não buscamos paridade total de componentes de uma vez. Cada componente será discutido e aprovado individualmente.
-
-## Tema e idioma
-
-O pacote core não altera o DOM. A camada web poderá aplicar as variáveis retornadas por `getThemeVariables("light")` ou `getThemeVariables("dark")` em um elemento raiz. Os componentes devem receber mensagens traduzidas ou usar `getMessages("en")`, `getMessages("pt-BR")` ou `getMessages("zh-CN")`.
-
-Na Web, Tailwind CSS v4 é obrigatório. Depois de instalar `@squidui/react`, importe `@squidui/react/tailwind.css` no CSS global do consumidor.
-
-## Desenvolvimento
+The main package is the copy-source CLI. It installs readable, editable component files into your application:
 
 ```bash
+npm install --save-dev @squidflare/squidui
+npx squidui init
+npx squidui add button input label card --dir src/components/ui
+```
+
+You can install multiple components in one command. Generated files belong to your project and are safe to customize.
+
+## Install from GitHub
+
+Clone the repository when you want the documentation, registry, source packages, and development fixtures:
+
+```bash
+git clone https://github.com/SquidFlare/squidui.git
+cd squidui
+corepack enable
 pnpm install
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-## Pacotes do MVP
+Run the documentation locally with `pnpm docs:dev`, then open `http://127.0.0.1:4173/`.
 
-- `@squidui/core`: tokens, temas e mensagens compartilháveis.
-- `@squidui/react`: Button e Input acessíveis para Web/Electron.
-- `@squidui/native`: contratos de acessibilidade e tema para a camada nativa.
-- `@squidflare/squidui`: CLI de instalação copy-source de múltiplos componentes.
+## Packages
 
-Fixtures de consumo ficam em `fixtures/web-vite` e `fixtures/expo`.
+- `@squidflare/squidui`: copy-source CLI and component registry.
+- `@squidui/core`: shared tokens, themes, and messages.
+- `@squidui/react`: accessible React Web components.
+- `@squidui/native`: React Native contracts and implementations.
 
-A página de documentação local fica em `fixtures/docs`; execute `pnpm docs:dev` para abrir o catálogo, páginas individuais, sandbox, instalação por npm/pnpm/yarn/bun e CLI copy-source.
+The CLI is the recommended consumer entry point. The source packages remain available for workspace development and platform-specific integrations.
 
-Guia de início: [`docs/getting-started.md`](docs/getting-started.md).
+## Web requirements
 
-O SDK ainda está em pré-publicação. A publicação npm só deve ocorrer após revisão, `npm pack --dry-run`, CI verde e autorização explícita.
+Tailwind CSS v4 is required for Web components. Import the SquidUI stylesheet in the consumer's global CSS:
+
+```css
+@import "@squidui/react/tailwind.css";
+```
+
+All Web components accept `className` and use the `cn` utility to merge Tailwind classes predictably.
+
+## Development
+
+```bash
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm docs:build
+```
+
+The documentation site supports English, Brazilian Portuguese, and Simplified Chinese.
+
+## Deployment
+
+The documentation is a static Vite build and can run on GitHub Pages or behind nginx in Portainer. See [`docs/deployment.md`](docs/deployment.md).
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md), then create changes from `main`. Production deployment is promoted through `prod`.
+
+## License and security
+
+The license is being finalized during the MVP phase. Do not report vulnerabilities publicly before a fix is available; see [`SECURITY.md`](SECURITY.md).

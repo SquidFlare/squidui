@@ -1,11 +1,11 @@
-# Matriz de plataformas do MVP
+# MVP platform matrix
 
-| Camada | Implementação | Dependência principal | Evidência atual |
+| Layer | Implementation | Main dependency | Current evidence |
 | --- | --- | --- | --- |
-| Core | tokens, temas e mensagens | TypeScript | build e testes do workspace |
-| Web | Button, Input, Label e Card | React 18+ | fixture Vite produz bundle |
-| Electron renderer | componentes Web | React + Electron renderer | compatível por desenho; fixture Electron pendente |
-| Native | Button e Input | React Native 0.74+ | build TypeScript e fixture Expo |
-| CLI | init/add/list/diff/doctor | Node 22+ | smoke tests locais e registry check |
+| Core | tokens, themes, and messages | TypeScript | workspace build and tests |
+| Web | Button, Input, Label, and Card | React 18+ | Vite fixture produces a bundle |
+| Electron renderer | Web components | React + Electron renderer | compatible by design; Electron fixture pending |
+| Native | Button and Input | React Native 0.74+ | TypeScript build and Expo fixture |
+| CLI | init/add/list/diff/doctor | Node 22+ | local smoke tests and registry check |
 
-O MVP não declara suporte de produção para uma combinação de versões sem teste de consumidor correspondente. A implementação Native não importa DOM nem Radix Web.
+The MVP does not claim production support for a version combination without matching consumer tests. Native implementations must not import DOM or Radix Web.

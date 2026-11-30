@@ -1,10 +1,10 @@
-# Segurança
+# Security
 
-Não reporte vulnerabilidades publicamente antes de uma correção estar disponível. Abra um relato privado para os mantenedores com:
+Please do not disclose vulnerabilities publicly before a fix is available. Send a private report to the maintainers with:
 
-- pacote e versão afetados;
-- reprodução mínima;
-- impacto esperado e observado;
-- sugestão de mitigação, se houver.
+- affected package and version;
+- minimal reproduction;
+- expected and observed impact;
+- suggested mitigation, when available.
 
-O CLI deve validar caminhos, não executar código arbitrário do registry e nunca registrar tokens ou credenciais. Não inclua segredos em issues, fixtures ou Changesets.
+The CLI validates paths, never executes arbitrary registry code, and must not log tokens or credentials. Do not include secrets in issues, fixtures, Changesets, or pull requests.

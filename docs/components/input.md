@@ -1,12 +1,12 @@
 # Input
 
-`Input` preserva os atributos nativos do campo e expõe `invalid` para comunicar erro ao leitor de tela.
+`Input` preserves native field attributes and exposes `invalid` to communicate errors to assistive technology.
 
 ```tsx
 import { Input, Label } from "@squidui/react";
 
-<Label htmlFor="email">E-mail</Label>
+<Label htmlFor="email">Email</Label>
 <Input id="email" type="email" invalid={Boolean(error)} aria-describedby="email-error" />
 ```
 
-Sempre associe um `Label` e uma mensagem de erro quando `invalid` estiver ativo.
+Always associate an `Input` with a `Label` and an error message when `invalid` is active.

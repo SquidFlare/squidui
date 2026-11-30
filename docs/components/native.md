@@ -1,12 +1,12 @@
-# Native Button e Input
+# Native Button and Input
 
-`@squidui/native` fornece implementações React Native que não dependem de DOM ou Radix Web.
+`@squidui/native` provides React Native implementations without a DOM or Radix Web dependency.
 
 ```tsx
 import { Button, Input } from "@squidui/native";
 
-<Input accessibilityLabel="E-mail" value={email} onChangeText={setEmail} />
-<Button loading={saving} onPress={save}>Salvar</Button>
+<Input accessibilityLabel="Email" value={email} onChangeText={setEmail} />
+<Button loading={saving} onPress={save}>Save</Button>
 ```
 
-`Button` mapeia loading/disabled para `accessibilityState` e usa `Pressable`. `Input` usa `TextInput` e preserva `accessibilityLabel`. A aplicação consumidora deve fornecer React Native/Expo como peer dependency.
+`Button` maps loading and disabled states to `accessibilityState` and uses `Pressable`. `Input` uses `TextInput` and preserves `accessibilityLabel`. The consuming application must provide React Native or Expo as a peer dependency.

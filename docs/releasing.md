@@ -1,33 +1,27 @@
-# Release e publicação npm
+# Release and npm publishing
 
-Os pacotes possuem `publishConfig.access=public` e estão prontos para uma revisão de publicação, mas nenhum pacote foi publicado.
+The main public package is `@squidflare/squidui`, which contains the copy-source CLI and registry. The workspace also contains the internal core, React, and Native packages.
 
-## Gate obrigatório
+## Required gate
 
-1. Confirmar disponibilidade do scope e dos nomes no npm.
-2. Revisar licença, atribuições, `exports`, `files`, dependências e changelog.
-3. Executar `pnpm typecheck`, `pnpm test`, `pnpm build` e `npm pack --dry-run` em cada pacote.
-4. Validar instalação dos tarballs em um consumidor limpo.
-5. Obter autorização explícita para publicar.
+1. Confirm scope and package availability on npm.
+2. Review license, attribution, exports, files, dependencies, and changelog.
+3. Run `pnpm typecheck`, `pnpm test`, `pnpm build`, and `npm pack --dry-run`.
+4. Validate installation in a clean consumer.
+5. Obtain explicit authorization to publish.
 
-## Versionamento
+## Local publishing
 
-Use `pnpm changeset` para registrar cada mudança pública. Após revisão, `pnpm version:packages` atualiza versões e changelogs. A CI normal só valida; o comando de publicação deve ser executado separadamente por uma pessoa autorizada.
-
-A publicação deve ocorrer somente por um processo manual, revisado e autenticado, com provenance/OIDC quando disponível. Não usar token persistente no repositório e não executar `npm publish` como parte da CI normal.
-
-## Script local seguro
-
-Copie `.env.example` para `.env` e preencha `NPM_TOKEN` somente localmente. O arquivo `.env` é ignorado pelo Git e pelo Docker:
+Copy `.env.example` to `.env` or use `.npm.env` locally. Never commit credentials.
 
 ```bash
 pnpm npm:publish
 ```
 
-Esse comando executa `dry-run` por padrão. A publicação real exige as duas flags explícitas:
+The default is a dry-run. A real publication requires explicit flags:
 
 ```bash
 pnpm npm:publish -- --publish --confirm-npm-publish
 ```
 
-O token é carregado sem ser impresso, usado por uma configuração npm temporária e removido ao final.
+The script uses a temporary npm configuration and removes it at the end. If account 2FA is enforced, use a granular token with Bypass 2FA for automation or provide `NPM_OTP` for an interactive publish.

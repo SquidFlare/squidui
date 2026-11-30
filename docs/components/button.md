@@ -1,11 +1,11 @@
 # Button
 
-`Button` é um botão Web acessível com variantes semânticas e estado de carregamento.
+`Button` is an accessible Web button with semantic variants and a loading state.
 
 ```tsx
 import { Button } from "@squidui/react";
 
-<Button variant="primary" onClick={save} loading={saving}>Salvar</Button>
+<Button variant="primary" onClick={save} loading={saving}>Save</Button>
 ```
 
-O estado `loading` desabilita a interação e expõe `aria-busy`. Use um texto visível que continue compreensível quando o estado mudar.
+The `loading` state prevents interaction and exposes `aria-busy`. Use a visible label that remains understandable when the state changes.

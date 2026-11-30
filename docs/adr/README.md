@@ -1,16 +1,15 @@
-# ADRs do SquidUI
+# SquidUI ADRs
 
-Decisões arquiteturais devem registrar contexto, alternativas, decisão, consequências e impacto multiplataforma.
+Architectural decisions should record context, alternatives, decision, consequences, and cross-platform impact.
 
-ADRs iniciais pendentes para a Fase 0:
+Initial Phase 0 ADRs:
 
-- ADR-001 — styling Web com tokens e classes CSS.
-- ADR-002 — primitivas headless para React Native.
-- ADR-003 — pacotes compilados e modo copy-source.
-- ADR-004 — bundler, exports, SSR e tree-shaking.
-- ADR-005 — engine e versionamento da documentação.
-- ADR-006 — licença OSS, contribuições e marca.
-- ADR-007 — versionamento coordenado ou independente dos pacotes.
+- ADR-001 — Web styling with tokens and CSS classes.
+- ADR-002 — Headless primitives for React Native.
+- ADR-003 — Compiled packages and copy-source mode.
+- ADR-004 — Bundling, exports, SSR, and tree-shaking.
+- ADR-005 — Documentation engine and versioning.
+- ADR-006 — OSS license, contributions, and brand.
+- ADR-007 — Coordinated or independent package versioning.
 
-Uma decisão só deve ser marcada como aceita após revisão e evidência compatível com seu critério de aceite.
-
+A decision should only be marked accepted after review and evidence meet its acceptance criteria.
