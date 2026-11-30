@@ -4,7 +4,7 @@ SquidUI is an open-source, Tailwind CSS v4 UI system by SquidFlare. It provides 
 
 ## Install from npm
 
-The main package is the copy-source CLI. It installs readable, editable component files into your application:
+The currently published package is the copy-source CLI. It installs readable, editable component files into your application:
 
 ```bash
 npm install --save-dev @squidflare/squidui
@@ -13,6 +13,19 @@ npx squidui add button input label card --dir src/components/ui
 ```
 
 You can install multiple components in one command. Generated files belong to your project and are safe to customize.
+
+The equivalent commands for other package managers are:
+
+```bash
+pnpm add --save-dev @squidflare/squidui
+pnpm exec squidui init
+
+yarn add --dev @squidflare/squidui
+yarn exec squidui init
+
+bun add --dev @squidflare/squidui
+bunx squidui init
+```
 
 ## Install from GitHub
 
@@ -32,19 +45,17 @@ Run the documentation locally with `pnpm docs:dev`, then open `http://127.0.0.1:
 
 ## Packages
 
-- `@squidflare/squidui`: copy-source CLI and component registry.
-- `@squidui/core`: shared tokens, themes, and messages.
-- `@squidui/react`: accessible React Web components.
-- `@squidui/native`: React Native contracts and implementations.
+- `@squidflare/squidui`: published copy-source CLI and component registry.
+- `@squidui/core`, `@squidui/react`, and `@squidui/native`: workspace packages used while developing the monorepo; they are not published to npm yet.
 
 The CLI is the recommended consumer entry point. The source packages remain available for workspace development and platform-specific integrations.
 
 ## Web requirements
 
-Tailwind CSS v4 is required for Web components. Import the SquidUI stylesheet in the consumer's global CSS:
+Tailwind CSS v4 is required for the generated Web source. The CLI writes local TSX files and a local `squidui-utils.ts`; install React and Tailwind in your application, then import your own global Tailwind stylesheet. The workspace stylesheet is available only when developing the monorepo:
 
 ```css
-@import "@squidui/react/tailwind.css";
+@import "tailwindcss";
 ```
 
 All Web components accept `className` and use the `cn` utility to merge Tailwind classes predictably.

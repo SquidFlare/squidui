@@ -2,7 +2,9 @@
 
 ## Purpose
 
-`@squidflare/squidui` installs SquidUI components directly into the consumer project. The generated source stays local, readable, editable, and under the consumer's version control.
+`@squidflare/squidui` is the currently published npm package. It installs SquidUI components directly into the consumer project. The generated source stays local, readable, editable, and under the consumer's version control.
+
+The runtime workspace packages (`@squidui/core`, `@squidui/react`, and `@squidui/native`) are not published yet. Do not document them as registry dependencies until a release publishes them.
 
 ```bash
 npx squidui init
