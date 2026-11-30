@@ -10,7 +10,7 @@ npx squidui init
 npx squidui add button input label card --dir src/components/ui
 ```
 
-The CLI installs source files into your project. Tailwind CSS v4 is required for the generated Web source. The command above was verified against `@squidflare/squidui@0.0.1` in a clean npm project.
+The CLI installs source files into your project. Tailwind CSS v4 is required for the generated Web source. The command above was verified against `@squidflare/squidui@0.0.2` in a clean npm project.
 
 ### Other package managers
 
