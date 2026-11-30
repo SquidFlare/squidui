@@ -1,7 +1,12 @@
 {
   "name": "@squidflare/squidui",
   "version": "0.0.1",
-  "description": "Copy-source CLI for installing SquidUI components",
+  "description": "The SquidUI copy-source CLI for installing readable, editable React and Tailwind components.",
+  "keywords": ["squidui", "ui", "react", "tailwindcss", "components", "design-system", "copy-source", "cli", "radix-ui", "typescript"],
+  "license": "MIT",
+  "homepage": "https://ui.squidflare.com/",
+  "repository": { "type": "git", "url": "git+https://github.com/SquidFlare/squidui.git", "directory": "packages/cli" },
+  "bugs": { "url": "https://github.com/SquidFlare/squidui/issues" },
   "type": "module",
   "publishConfig": { "access": "public" },
   "bin": { "squidui": "dist/index.js" },
