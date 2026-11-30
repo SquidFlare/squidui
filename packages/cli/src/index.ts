@@ -7,6 +7,7 @@ type RegistryEntry = { file: string; platform: string; version: number };
 
 const registryRoot = fileURLToPath(new URL("../registry/", import.meta.url));
 const registry = JSON.parse(readFileSync(join(registryRoot, "manifest.json"), "utf8")) as Record<string, RegistryEntry>;
+const utilityFile = "squidui-utils.ts";
 
 const args = process.argv.slice(2);
 const command = args[0];
@@ -56,14 +57,15 @@ function runAdd(root: string): void {
   const force = args.includes("--force");
   const dryRun = args.includes("--dry-run");
   const selected = entries(componentNames());
-  const changes = selected.map(([name, entry]) => ({ name, target: join(targetDirectory, entry.file), exists: existsSync(join(targetDirectory, entry.file)) }));
-  const conflict = changes.find((change) => change.exists && !force);
+  const changes = [...selected.map(([name, entry]) => ({ name, target: join(targetDirectory, entry.file), exists: existsSync(join(targetDirectory, entry.file)) })), { name: "squidui-utils", target: join(targetDirectory, utilityFile), exists: existsSync(join(targetDirectory, utilityFile)) }];
+  const conflict = changes.find((change) => change.name !== "squidui-utils" && change.exists && !force);
   if (conflict) fail(`arquivo já existe: ${conflict.target}; use --force após revisar o diff`);
   if (jsonMode()) console.log(JSON.stringify({ command: "add", dryRun, changes }, null, 2));
   else changes.forEach((change) => console.log(`${dryRun ? "create" : "created"} ${change.target}`));
   if (dryRun) return;
   mkdirSync(targetDirectory, { recursive: true });
   selected.forEach(([, entry]) => writeFileSync(join(targetDirectory, entry.file), readFileSync(join(registryRoot, entry.file), "utf8"), "utf8"));
+  if (!existsSync(join(targetDirectory, utilityFile)) || force) writeFileSync(join(targetDirectory, utilityFile), readFileSync(join(registryRoot, utilityFile), "utf8"), "utf8");
 }
 
 function runInit(root: string): void {

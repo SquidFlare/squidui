@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-squid-primary: var(--squid-color-primary);
+  --color-squid-primary-foreground: var(--squid-color-primary-foreground);
+  --color-squid-secondary: var(--squid-color-secondary);
+  --color-squid-secondary-foreground: var(--squid-color-secondary-foreground);
+  --color-squid-background: var(--squid-color-background);
+  --color-squid-surface: var(--squid-color-surface);
+  --color-squid-foreground: var(--squid-color-foreground);
+  --color-squid-muted: var(--squid-color-muted);
+  --color-squid-muted-foreground: var(--squid-color-muted-foreground);
+  --color-squid-border: var(--squid-color-border);
+  --color-squid-destructive: var(--squid-color-destructive);
+  --color-squid-destructive-foreground: var(--squid-color-destructive-foreground);
+  --color-squid-ring: var(--squid-color-ring);
+}
+
+@source "./dist";

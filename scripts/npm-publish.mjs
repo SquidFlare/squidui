@@ -8,7 +8,7 @@ const packageDirectories = ["packages/core", "packages/react", "packages/native"
 const args = process.argv.slice(2);
 const shouldPublish = args.includes("--publish");
 const confirmed = args.includes("--confirm-npm-publish");
-const envPath = join(root, ".env");
+const envPaths = [join(root, ".npm.env"), join(root, ".env")];
 
 function loadEnv(path) {
   if (!existsSync(path)) return {};
@@ -21,7 +21,7 @@ function loadEnv(path) {
   return values;
 }
 
-const localEnv = loadEnv(envPath);
+const localEnv = envPaths.map(loadEnv).reduce((merged, values) => ({ ...merged, ...values }), {});
 const registry = localEnv.NPM_REGISTRY || process.env.NPM_REGISTRY || "https://registry.npmjs.org/";
 const token = localEnv.NPM_TOKEN || process.env.NPM_TOKEN;
 
@@ -30,7 +30,7 @@ if (shouldPublish && !confirmed) {
   process.exit(1);
 }
 if (shouldPublish && !token) {
-  console.error("NPM_TOKEN was not found in .env or the environment.");
+  console.error("NPM_TOKEN was not found in .npm.env, .env, or the environment.");
   process.exit(1);
 }
 

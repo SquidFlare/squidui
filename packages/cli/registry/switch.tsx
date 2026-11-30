@@ -1,0 +1,4 @@
+import { useState, type ButtonHTMLAttributes } from "react";
+import { cn } from "./squidui-utils";
+export type SwitchProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> & { checked?: boolean; defaultChecked?: boolean; onCheckedChange?: (checked: boolean) => void };
+export function Switch({ className = "", checked, defaultChecked = false, onCheckedChange, ...props }: SwitchProps) { const [internal, setInternal] = useState(defaultChecked); const value = checked ?? internal; return <button type="button" role="switch" aria-checked={value} className={cn("inline-flex h-6 w-11 items-center rounded-full bg-squid-muted p-0.5", value && "bg-squid-primary", className)} onClick={() => { const next = !value; if (checked === undefined) setInternal(next); onCheckedChange?.(next); }} {...props}><span className={cn("size-5 rounded-full bg-white transition-transform", value && "translate-x-5")} /></button>; }

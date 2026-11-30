@@ -1,4 +1,4 @@
-export type Locale = "en" | "pt-BR";
+export type Locale = "en" | "pt-BR" | "zh-CN";
 
 export type CoreMessages = {
   close: string;
@@ -22,6 +22,13 @@ export const messages: Record<Locale, CoreMessages> = {
     confirm: "Confirmar",
     loading: "Carregando",
     required: "Este campo é obrigatório."
+  },
+  "zh-CN": {
+    close: "关闭",
+    cancel: "取消",
+    confirm: "确认",
+    loading: "加载中",
+    required: "此字段为必填项。"
   }
 };
 

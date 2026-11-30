@@ -2,5 +2,15 @@
   "button": { "file": "button.tsx", "platform": "web", "version": 1 },
   "input": { "file": "input.tsx", "platform": "web", "version": 1 },
   "label": { "file": "label.tsx", "platform": "web", "version": 1 },
-  "card": { "file": "card.tsx", "platform": "web", "version": 1 }
+  "card": { "file": "card.tsx", "platform": "web", "version": 1 },
+  "badge": { "file": "badge.tsx", "platform": "web", "version": 1 },
+  "avatar": { "file": "avatar.tsx", "platform": "web", "version": 1 },
+  "checkbox": { "file": "checkbox.tsx", "platform": "web", "version": 1 },
+  "switch": { "file": "switch.tsx", "platform": "web", "version": 1 },
+  "separator": { "file": "separator.tsx", "platform": "web", "version": 1 },
+  "skeleton": { "file": "skeleton.tsx", "platform": "web", "version": 1 },
+  "alert": { "file": "alert.tsx", "platform": "web", "version": 1 },
+  "tooltip": { "file": "tooltip.tsx", "platform": "web", "version": 1 },
+  "tabs": { "file": "tabs.tsx", "platform": "web", "version": 1 },
+  "dialog": { "file": "dialog.tsx", "platform": "web", "version": 1 }
 }

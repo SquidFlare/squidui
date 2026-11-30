@@ -1,13 +1,13 @@
 {
   "name": "@squidui/react",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Accessible SquidUI React components",
   "type": "module",
   "publishConfig": { "access": "public" },
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist/index.js", "dist/index.d.ts", "dist/index.d.ts.map", "dist/button.js", "dist/button.d.ts", "dist/button.d.ts.map", "dist/input.js", "dist/input.d.ts", "dist/input.d.ts.map", "dist/label.js", "dist/label.d.ts", "dist/label.d.ts.map", "dist/card.js", "dist/card.d.ts", "dist/card.d.ts.map"],
-  "peerDependencies": { "react": ">=18" },
-  "dependencies": { "@squidui/core": "workspace:*" },
+  "files": ["dist", "tailwind.css"],
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./tailwind.css": "./tailwind.css" },
+  "peerDependencies": { "react": ">=18", "tailwindcss": ">=4.0.0" },
+  "dependencies": { "@squidui/core": "^0.0.1" },
   "devDependencies": { "@types/react": "^19.0.0", "react": "^19.0.0" },
   "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" }
 }

@@ -1,8 +1,17 @@
+import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { Button } from "./button.js";
 import { Card } from "./card.js";
 import { Input } from "./input.js";
 import { Label } from "./label.js";
+import { Alert } from "./alert.js";
+import { Badge } from "./badge.js";
+import { Checkbox } from "./checkbox.js";
+import { Separator } from "./separator.js";
+import { Skeleton } from "./skeleton.js";
+import { Switch } from "./switch.js";
+import { Tabs } from "./tabs.js";
+import { cn } from "./cn.js";
 
 describe("SquidUI React MVP components", () => {
   it("exposes accessible button loading state", () => {
@@ -19,5 +28,21 @@ describe("SquidUI React MVP components", () => {
     expect(input.props["aria-invalid"]).toBe(true);
     expect(label.props.htmlFor).toBe("email");
     expect(card.type).toBe("section");
+  });
+
+  it("exposes accessible contracts for the expanded primitives", () => {
+    expect(Badge({ children: "New" }).type).toBe("span");
+    expect(Checkbox({ "aria-label": "Accept terms" }).props.type).toBe("checkbox");
+    expect(createElement(Switch, { "aria-label": "Enable alerts" }).type).toBe(Switch);
+    expect(Separator({}).props.role).toBe("separator");
+    expect(Skeleton({}).props["aria-hidden"]).toBe("true");
+    expect(Alert({ children: "Heads up" }).props.role).toBe("alert");
+    expect(createElement(Tabs, { items: [{ value: "one", label: "One", content: "Content" }] }).type).toBe(Tabs);
+  });
+
+  it("merges Tailwind utility classes with consumer overrides", () => {
+    expect(cn("rounded-md bg-squid-primary p-2", false, "bg-squid-secondary p-4 custom-class")).toBe("rounded-md bg-squid-secondary p-4 custom-class");
+    expect(cn("px-4 py-2 text-sm text-squid-foreground", "px-6")).toBe("px-6 py-2 text-sm text-squid-foreground");
+    expect(cn("bg-squid-destructive hover:bg-squid-destructive/90")).toBe("bg-squid-destructive hover:bg-squid-destructive/90");
   });
 });
