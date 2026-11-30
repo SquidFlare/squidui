@@ -2,16 +2,16 @@
 
 ## Objetivo
 
-O `@squidui/cli` instala componentes SquidUI diretamente no projeto consumidor, mantendo o código local, legível, editável e sob controle de versão do consumidor. O fluxo deve ser familiar para usuários de ferramentas copy-source, mas com contratos e identidade próprios do SquidUI.
+O `@squidflare/squidui` instala componentes SquidUI diretamente no projeto consumidor, mantendo o código local, legível, editável e sob controle de versão do consumidor. O fluxo deve ser familiar para usuários de ferramentas copy-source, mas com contratos e identidade próprios do SquidUI.
 
 ## Comandos planejados
 
 ```bash
-pnpm dlx @squidui/cli init
-pnpm dlx @squidui/cli add button input dialog --dir src/components/ui
-pnpm dlx @squidui/cli list
-pnpm dlx @squidui/cli diff button input
-pnpm dlx @squidui/cli doctor
+pnpm dlx @squidflare/squidui init
+pnpm dlx @squidflare/squidui add button input dialog --dir src/components/ui
+pnpm dlx @squidflare/squidui list
+pnpm dlx @squidflare/squidui diff button input
+pnpm dlx @squidflare/squidui doctor
 ```
 
 `init` cria `squidui.config.json` sem sobrescrever uma configuração existente. `list` mostra o catálogo local. `diff` informa quais arquivos estão presentes ou ausentes no destino. `doctor` verifica a raiz do projeto e o estado mínimo para instalação. Todos aceitam `--json`; operações de escrita aceitam `--dry-run`.

@@ -96,6 +96,9 @@ importers:
       '@squidui/core':
         specifier: workspace:*
         version: link:../core
+      tailwindcss:
+        specifier: '>=4.0.0'
+        version: 4.3.5
     devDependencies:
       '@types/react':
         specifier: ^19.0.0

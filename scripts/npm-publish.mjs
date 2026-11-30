@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
-const packageDirectories = ["packages/core", "packages/react", "packages/native", "packages/cli"];
+const packageDirectories = ["packages/cli"];
 const args = process.argv.slice(2);
 const shouldPublish = args.includes("--publish");
 const confirmed = args.includes("--confirm-npm-publish");
@@ -24,6 +24,7 @@ function loadEnv(path) {
 const localEnv = envPaths.map(loadEnv).reduce((merged, values) => ({ ...merged, ...values }), {});
 const registry = localEnv.NPM_REGISTRY || process.env.NPM_REGISTRY || "https://registry.npmjs.org/";
 const token = localEnv.NPM_TOKEN || process.env.NPM_TOKEN;
+const otp = localEnv.NPM_OTP || process.env.NPM_OTP;
 
 if (shouldPublish && !confirmed) {
   console.error("Refusing to publish: pass --publish --confirm-npm-publish explicitly.");
@@ -35,7 +36,7 @@ if (shouldPublish && !token) {
 }
 
 const executable = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
-const publishArgs = ["publish", "--access", "public", ...(shouldPublish ? [] : ["--dry-run"])]
+const publishArgs = ["publish", "--access", "public", ...(shouldPublish ? (otp ? [`--otp=${otp}`] : []) : ["--dry-run"])]
 let tempConfig;
 try {
   const childEnv = { ...process.env, NPM_CONFIG_REGISTRY: registry };

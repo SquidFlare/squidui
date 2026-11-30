@@ -56,8 +56,8 @@ import { Button, Input } from "@squidui/native";
 Para manter o código no projeto consumidor, o Tailwind continua obrigatório:
 
 ```bash
-pnpm dlx @squidui/cli init
-pnpm dlx @squidui/cli add button input label card --dir src/components/ui
+pnpm dlx @squidflare/squidui init
+pnpm dlx @squidflare/squidui add button input label card --dir src/components/ui
 ```
 
 Os arquivos gerados são locais, legíveis e editáveis. O CLI inclui `squidui-utils.ts` com a função `cn` e não sobrescreve conflitos sem `--force` explícito.

@@ -1,5 +1,5 @@
 {
-  "name": "@squidui/cli",
+  "name": "@squidflare/squidui",
   "version": "0.0.1",
   "description": "Copy-source CLI for installing SquidUI components",
   "type": "module",

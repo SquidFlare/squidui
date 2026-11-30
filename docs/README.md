@@ -27,7 +27,7 @@ Cada componente deve ter:
 O CLI do SquidUI deverá permitir instalar vários componentes em uma única operação, por exemplo:
 
 ```bash
-pnpm dlx @squidui/cli add button input dialog --dir src/components/ui
+pnpm dlx @squidflare/squidui add button input dialog --dir src/components/ui
 ```
 
 Os componentes serão copiados para uma pasta configurável do projeto, em arquivos TypeScript/TSX e estilos legíveis, para que o consumidor possa revisar, adaptar e versionar o código. A instalação deve ser idempotente, mostrar o diff antes de substituir arquivos e recusar conflitos por padrão.

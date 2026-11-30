@@ -43,7 +43,7 @@ pnpm build
 - `@squidui/core`: tokens, temas e mensagens compartilháveis.
 - `@squidui/react`: Button e Input acessíveis para Web/Electron.
 - `@squidui/native`: contratos de acessibilidade e tema para a camada nativa.
-- `@squidui/cli`: instalação copy-source de múltiplos componentes.
+- `@squidflare/squidui`: CLI de instalação copy-source de múltiplos componentes.
 
 Fixtures de consumo ficam em `fixtures/web-vite` e `fixtures/expo`.
 

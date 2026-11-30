@@ -7,7 +7,7 @@
   "files": ["dist", "tailwind.css"],
   "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./tailwind.css": "./tailwind.css" },
   "peerDependencies": { "react": ">=18", "tailwindcss": ">=4.0.0" },
-  "dependencies": { "@squidui/core": "^0.0.1" },
+  "dependencies": { "@squidui/core": "workspace:*" },
   "devDependencies": { "@types/react": "^19.0.0", "react": "^19.0.0" },
   "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" }
 }
