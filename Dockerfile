@@ -10,6 +10,7 @@ COPY fixtures/docs ./fixtures/docs
 COPY tsconfig.json vitest.config.ts ./
 
 RUN pnpm install --frozen-lockfile
+RUN pnpm build
 RUN pnpm docs:build
 
 FROM nginx:1.27-alpine
