@@ -8,6 +8,7 @@ const packageDirectories = ["packages/cli"];
 const args = process.argv.slice(2);
 const shouldPublish = args.includes("--publish");
 const confirmed = args.includes("--confirm-npm-publish");
+const skipGitChecks = args.includes("--no-git-checks");
 const envPaths = [join(root, ".npm.env"), join(root, ".env")];
 
 function loadEnv(path) {
@@ -36,7 +37,13 @@ if (shouldPublish && !token) {
 }
 
 const executable = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
-const publishArgs = ["publish", "--access", "public", ...(shouldPublish ? (otp ? [`--otp=${otp}`] : []) : ["--dry-run"])]
+const publishArgs = [
+  "publish",
+  "--access",
+  "public",
+  ...(skipGitChecks ? ["--no-git-checks"] : []),
+  ...(shouldPublish ? (otp ? [`--otp=${otp}`] : []) : ["--dry-run"])
+];
 let tempConfig;
 try {
   const childEnv = { ...process.env, NPM_CONFIG_REGISTRY: registry };
