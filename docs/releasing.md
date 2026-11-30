@@ -2,6 +2,10 @@
 
 The main public package is `@squidflare/squidui`, which contains the copy-source CLI and registry. The workspace also contains the internal core, React, and Native packages.
 
+## Documentation versioning
+
+Each public release must have an immutable documentation snapshot generated from its release commit. Add that snapshot to the site's version manifest and mark only the newest release as `latest`; visitors without an explicit version should always land on that release. Keep previous supported snapshots available so consumers can read the API, installation commands, and CLI behavior that match their installed package. See [`versioning.md`](versioning.md) for the full policy.
+
 ## Required gate
 
 1. Confirm scope and package availability on npm.

@@ -13,6 +13,8 @@
 
 The catalog and platform status are in [`components/README.md`](components/README.md) and [`platforms.md`](platforms.md).
 
+Documentation releases are managed separately from the application runtime. See [`versioning.md`](versioning.md) for the latest-version default, immutable historical snapshots, and the release checklist.
+
 Every component page should include purpose, platforms and status, package and CLI installation, a minimal example, variants, props, states, tokens, accessibility, keyboard/gesture behavior, Web/Native differences, dependencies, tests, and troubleshooting.
 
 ## Copy-source installation
