@@ -178,8 +178,18 @@ createRoot(document.getElementById("root")!).render(<><DocsEnhancer /><HomeGalle
 function HomeLinksFixer() {
   useEffect(() => {
     const fix = () => {
-      if (!document.querySelector(".docs-app")) return;
-      document.querySelectorAll<HTMLAnchorElement>('.docs-app a[href="#installation"], .docs-app a[href="#components"]').forEach((link) => { link.href = "#component-previews"; });
+      const app = document.querySelector<HTMLElement>(".docs-app");
+      if (!app) return;
+      const home = !window.location.hash || window.location.hash === "#top";
+      app.classList.toggle("home-page", home);
+      app.classList.toggle("docs-page", !home);
+      const headerLinks = app.querySelectorAll<HTMLAnchorElement>(".header-center a");
+      if (headerLinks[0]) headerLinks[0].href = home ? "#component-previews" : "#components";
+      if (headerLinks[1]) headerLinks[1].href = home ? "#component-previews" : "#installation";
+      const primary = app.querySelector<HTMLAnchorElement>(".hero-actions .primary-action");
+      const explore = app.querySelector<HTMLAnchorElement>(".hero-actions .text-action");
+      if (primary) primary.href = home ? "#component-previews" : "#installation";
+      if (explore) explore.href = home ? "#component-previews" : "#components";
     };
     fix();
     const observer = new MutationObserver(fix);
@@ -219,6 +229,8 @@ function HomeGalleryMount() {
     const render = () => {
       const app = document.querySelector<HTMLElement>(".docs-app");
       const anchor = app?.querySelector<HTMLElement>(".intro-note");
+      const home = !window.location.hash || window.location.hash === "#top";
+      if (!home) { galleryRoot?.unmount(); mount?.remove(); galleryRoot = undefined; mount = undefined; return; }
       if (!app || !anchor || document.querySelector(".component-gallery-mount")) return;
       mount = document.createElement("div");
       mount.className = "component-gallery-mount";

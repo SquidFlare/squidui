@@ -419,33 +419,33 @@ button { font: revert-layer; }
 
 /* The home page leads with living component previews, then points to installation. */
 .component-gallery-mount { display: block; }
-.docs-app > .layout { display: block; }
-.docs-app > .layout > .sidebar,
-.docs-app > .layout > .toc { display: none; }
-.docs-app > .layout > .content { border: 0; max-width: none; padding-inline: clamp(22px, 6vw, 96px); }
-.docs-app > .layout > .content > #installation,
-.docs-app > .layout > .content > #components,
-.docs-app > .layout > .content > #native,
-.docs-app > .layout > .content > #cli,
-.docs-app > .layout > .content > .site-footer { display: none; }
-.docs-app .component-gallery-mount { margin-inline: auto; max-width: 1280px; }
-.docs-app .component-gallery { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 56px; }
-.docs-app .component-gallery .section-title-row { align-items: end; }
-.docs-app > .layout > .content { padding-top: 24px; }
-.docs-app .breadcrumbs,
-.docs-app .intro-note { display: none; }
-.docs-app .hero { border-bottom: 0; margin-inline: auto; max-width: 900px; padding: 72px 0 42px; text-align: center; }
-.docs-app .hero-kicker { justify-content: center; }
-.docs-app .hero-copy { margin-inline: auto; max-width: 610px; }
-.docs-app .hero-actions { justify-content: center; }
-.docs-app .component-gallery { margin-top: 0; padding-top: 34px; }
-.docs-app .component-gallery { border-top: 0; padding-top: 20px; }
-.docs-app .component-gallery > .section-eyebrow,
-.docs-app .component-gallery > .section-title-row { display: none; }
-.docs-app .component-gallery .section-title-row { display: block; text-align: center; }
-.docs-app .component-gallery > .section-title-row { display: none !important; }
-.docs-app .component-gallery .section-title-row p { margin-inline: auto; max-width: 560px; }
-.docs-app .component-gallery .section-title-row .text-action { display: inline-block; margin-top: 16px; }
+.docs-app.home-page > .layout { display: block; }
+.docs-app.home-page > .layout > .sidebar,
+.docs-app.home-page > .layout > .toc { display: none; }
+.docs-app.home-page > .layout > .content { border: 0; max-width: none; padding-inline: clamp(22px, 6vw, 96px); }
+.docs-app.home-page > .layout > .content > #installation,
+.docs-app.home-page > .layout > .content > #components,
+.docs-app.home-page > .layout > .content > #native,
+.docs-app.home-page > .layout > .content > #cli,
+.docs-app.home-page > .layout > .content > .site-footer { display: none; }
+.docs-app.home-page .component-gallery-mount { margin-inline: auto; max-width: 1280px; }
+.docs-app.home-page .component-gallery { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 56px; }
+.docs-app.home-page .component-gallery .section-title-row { align-items: end; }
+.docs-app.home-page > .layout > .content { padding-top: 24px; }
+.docs-app.home-page .breadcrumbs,
+.docs-app.home-page .intro-note { display: none; }
+.docs-app.home-page .hero { border-bottom: 0; margin-inline: auto; max-width: 900px; padding: 72px 0 42px; text-align: center; }
+.docs-app.home-page .hero-kicker { justify-content: center; }
+.docs-app.home-page .hero-copy { margin-inline: auto; max-width: 610px; }
+.docs-app.home-page .hero-actions { justify-content: center; }
+.docs-app.home-page .component-gallery { margin-top: 0; padding-top: 34px; }
+.docs-app.home-page .component-gallery { border-top: 0; padding-top: 20px; }
+.docs-app.home-page .component-gallery > .section-eyebrow,
+.docs-app.home-page .component-gallery > .section-title-row { display: none; }
+.docs-app.home-page .component-gallery .section-title-row { display: block; text-align: center; }
+.docs-app.home-page .component-gallery > .section-title-row { display: none !important; }
+.docs-app.home-page .component-gallery .section-title-row p { margin-inline: auto; max-width: 560px; }
+.docs-app.home-page .component-gallery .section-title-row .text-action { display: inline-block; margin-top: 16px; }
 .home-component-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
 .home-component-card { background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
 .home-component-card:hover { border-color: var(--blue); transform: translateY(-2px); }
