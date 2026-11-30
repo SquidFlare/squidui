@@ -446,6 +446,16 @@ button { font: revert-layer; }
 .docs-app.home-page .component-gallery > .section-title-row { display: none !important; }
 .docs-app.home-page .component-gallery .section-title-row p { margin-inline: auto; max-width: 560px; }
 .docs-app.home-page .component-gallery .section-title-row .text-action { display: inline-block; margin-top: 16px; }
+.docs-app.components-index-page > .layout { display: grid; }
+.docs-app.components-index-page .content > .hero,
+.docs-app.components-index-page .content > .breadcrumbs,
+.docs-app.components-index-page .content > .intro-note,
+.docs-app.components-index-page .content > #installation,
+.docs-app.components-index-page .content > #native,
+.docs-app.components-index-page .content > #cli,
+.docs-app.components-index-page .content > .site-footer { display: none; }
+.docs-app.components-index-page .content > #components { display: block; padding-top: clamp(64px, 10vh, 120px); }
+.docs-app.components-index-page .content > #components .section-title-row { align-items: end; }
 .home-component-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
 .home-component-card { background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
 .home-component-card:hover { border-color: var(--blue); transform: translateY(-2px); }

@@ -133,7 +133,7 @@ export function WorkspaceFormExample() {
 function SandboxPreviewWithSources(props: { component: ComponentName; code: string; c: typeof copy[Locale] }) { return <><div className="sandbox-source-grid"><section className="sandbox-source-card"><div className="sandbox-preview-heading"><span>Isolated component</span><small>only {props.component}.tsx</small></div><CodeBlock label={`${props.component}.tsx`}>{props.code}</CodeBlock></section><section className="sandbox-source-card"><div className="sandbox-preview-heading"><span>In context</span><small>complete composition</small></div><details className="sandbox-context-source"><summary>View full screen source</summary><CodeBlock label="WorkspaceFormExample.tsx">{sandboxContextSource(props.component)}</CodeBlock></details></section></div>{legacySandboxPreview(props)}</>; }
 function SandboxPreviewClean({ component, c }: { component: ComponentName; code: string; c: typeof copy[Locale] }) { return <div className="sandbox-live sandbox-live-clean"><ContextualPreview component={component} c={c} /></div>; }
 SandboxPreview = SandboxPreviewClean;
-function PathRouteBridge() { useEffect(() => { const syncPath = () => { const match = window.location.pathname.match(/^\/components\/([a-z-]+)\/?$/); if (match && !window.location.hash) { const path = `/components/${match[1]}`; window.history.replaceState({}, "", `${path}#components/${match[1]}`); window.dispatchEvent(new HashChangeEvent("hashchange")); window.setTimeout(() => window.history.replaceState({}, "", path), 0); return; } if (window.location.hash.startsWith("#components/")) { const path = `/${window.location.hash.slice(1)}`; window.history.replaceState({}, "", path); } }; syncPath(); window.addEventListener("hashchange", syncPath); return () => window.removeEventListener("hashchange", syncPath); }, []); return null; }
+function PathRouteBridge() { useEffect(() => { const syncPath = () => { const match = window.location.pathname.match(/^\/components\/([a-z-]+)\/?$/); if (match && !window.location.hash) { const path = `/components/${match[1]}`; window.history.replaceState({}, "", `${path}#components/${match[1]}`); window.dispatchEvent(new HashChangeEvent("hashchange")); window.setTimeout(() => window.history.replaceState({}, "", path), 0); return; } if (window.location.hash.startsWith("#components/")) { const path = `/${window.location.hash.slice(1)}`; window.history.replaceState({}, "", path); } }; syncPath(); window.addEventListener("hashchange", syncPath); window.addEventListener("popstate", syncPath); return () => { window.removeEventListener("hashchange", syncPath); window.removeEventListener("popstate", syncPath); }; }, []); return null; }
 function ComponentSidebarEnhancer() { useEffect(() => { const enhance = () => { const sidebar = document.querySelector<HTMLElement>(".component-page-layout > .component-sidebar"); const header = document.querySelector<HTMLElement>(".component-page .site-header"); if (!sidebar || !header || header.querySelector(".component-sidebar-toggle")) return; const button = document.createElement("button"); button.className = "sidebar-toggle component-sidebar-toggle"; button.type = "button"; button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-label", "Open component navigation"); button.textContent = "›"; button.addEventListener("click", () => { const layout = sidebar.parentElement; const open = layout?.classList.toggle("component-sidebar-is-open") || false; button.setAttribute("aria-expanded", String(open)); button.setAttribute("aria-label", open ? "Close component navigation" : "Open component navigation"); button.textContent = open ? "‹" : "›"; }); header.prepend(button); }; enhance(); const observer = new MutationObserver(enhance); observer.observe(document.getElementById("root")!, { childList: true, subtree: true }); return () => observer.disconnect(); }, []); return null; }
 function MobileSectionNavEnhancer() { useEffect(() => { const labels = { en: "Sections", "pt-BR": "Seções", "zh-CN": "章节" } as const; const enhance = () => { document.querySelectorAll<HTMLElement>(".component-nav").forEach((nav) => { if (nav.previousElementSibling?.classList.contains("component-nav-toggle")) return; const button = document.createElement("button"); const locale = document.documentElement.lang as keyof typeof labels; button.className = "component-nav-toggle"; button.type = "button"; button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-controls", "component-sections"); button.textContent = `☰  ${labels[locale] || labels.en}`; nav.id = "component-sections"; nav.parentElement?.insertBefore(button, nav); button.addEventListener("click", () => { const open = nav.classList.toggle("is-open"); button.setAttribute("aria-expanded", String(open)); }); }); }; enhance(); const observer = new MutationObserver(enhance); observer.observe(document.getElementById("root")!, { childList: true, subtree: true }); return () => observer.disconnect(); }, []); return <><App /><PathRouteBridge /><ComponentSidebarEnhancer /></>; }
 function SidebarEnhancer() { useEffect(() => { const labels = { en: "Expand navigation", "pt-BR": "Expandir navegação", "zh-CN": "展开导航" } as const; const enhance = () => { document.querySelectorAll<HTMLElement>(".layout:not(.component-page-layout) > .sidebar").forEach((sidebar) => { if (sidebar.dataset.sidebarEnhanced === "true") return; sidebar.dataset.sidebarEnhanced = "true"; const button = document.createElement("button"); const locale = document.documentElement.lang as keyof typeof labels; button.className = "sidebar-toggle"; button.type = "button"; button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-label", labels[locale] || labels.en); button.textContent = "☰"; button.addEventListener("click", () => { const layout = sidebar.parentElement; const open = layout?.classList.toggle("sidebar-is-open") || false; button.setAttribute("aria-expanded", String(open)); }); sidebar.prepend(button); }); document.querySelectorAll<HTMLElement>(".version").forEach((version) => { if (version.textContent !== `v${DOCS_VERSION}`) version.textContent = `v${DOCS_VERSION}`; }); }; enhance(); const observer = new MutationObserver(() => { if (!document.querySelector(".layout:not(.component-page-layout) > .sidebar[data-sidebar-enhanced='true']")) enhance(); }); observer.observe(document.getElementById("root")!, { childList: true, subtree: true }); return () => observer.disconnect(); }, []); return <MobileSectionNavEnhancer />; }
@@ -180,21 +180,30 @@ function HomeLinksFixer() {
     const fix = () => {
       const app = document.querySelector<HTMLElement>(".docs-app");
       if (!app) return;
-      const home = !window.location.hash || window.location.hash === "#top";
+      const path = window.location.pathname.replace(/\/$/, "") || "/";
+      const home = path === "/" && (!window.location.hash || window.location.hash === "#top");
+      const components = path === "/components";
+      const labels = copy[(document.documentElement.lang as Locale) || "en"];
+      if (components) document.title = `${labels.components} · SquidUI`;
+      else if (path === "/docs") document.title = `${labels.docs} · SquidUI`;
+      else if (home) document.title = "SquidUI";
       app.classList.toggle("home-page", home);
-      app.classList.toggle("docs-page", !home);
+      app.classList.toggle("components-index-page", components);
+      app.classList.toggle("docs-page", !home && !components);
       const headerLinks = app.querySelectorAll<HTMLAnchorElement>(".header-center a");
-      if (headerLinks[0]) headerLinks[0].href = home ? "#component-previews" : "#components";
-      if (headerLinks[1]) headerLinks[1].href = home ? "#component-previews" : "#installation";
+      if (headerLinks[0]) headerLinks[0].href = "/components";
+      if (headerLinks[1]) headerLinks[1].href = "/docs";
       const primary = app.querySelector<HTMLAnchorElement>(".hero-actions .primary-action");
       const explore = app.querySelector<HTMLAnchorElement>(".hero-actions .text-action");
-      if (primary) primary.href = home ? "#component-previews" : "#installation";
-      if (explore) explore.href = home ? "#component-previews" : "#components";
+      if (primary) primary.href = home ? "/docs" : "#installation";
+      if (explore) explore.href = home ? "/components" : "#components";
     };
     fix();
     const observer = new MutationObserver(fix);
     observer.observe(document.getElementById("root")!, { childList: true, subtree: true });
-    return () => observer.disconnect();
+    window.addEventListener("popstate", fix);
+    window.addEventListener("hashchange", fix);
+    return () => { observer.disconnect(); window.removeEventListener("popstate", fix); window.removeEventListener("hashchange", fix); };
   }, []);
   return null;
 }
@@ -229,7 +238,8 @@ function HomeGalleryMount() {
     const render = () => {
       const app = document.querySelector<HTMLElement>(".docs-app");
       const anchor = app?.querySelector<HTMLElement>(".intro-note");
-      const home = !window.location.hash || window.location.hash === "#top";
+      const path = window.location.pathname.replace(/\/$/, "") || "/";
+      const home = path === "/" && (!window.location.hash || window.location.hash === "#top");
       if (!home) { galleryRoot?.unmount(); mount?.remove(); galleryRoot = undefined; mount = undefined; return; }
       if (!app || !anchor || document.querySelector(".component-gallery-mount")) return;
       mount = document.createElement("div");
