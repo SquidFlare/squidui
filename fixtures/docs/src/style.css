@@ -270,6 +270,48 @@ button { font: revert-layer; }
   .component-nav { flex-wrap: wrap; gap: 0 18px; overflow-x: visible; row-gap: 4px; }
 }
 
+@media (max-width: 760px) {
+  .site-header {
+    align-items: flex-start;
+    height: 104px;
+    min-height: 104px;
+    padding: 12px 18px 14px;
+    position: sticky;
+  }
+  .site-header > .brand {
+    flex: 0 0 auto;
+    margin-top: 5px;
+  }
+  .site-header > .header-center {
+    align-items: flex-start;
+    display: flex !important;
+    gap: 0;
+    left: 18px;
+    margin: 0;
+    position: absolute;
+    top: 62px;
+  }
+  .site-header .header-center > .version,
+  .site-header .header-center > .version-picker {
+    display: inline-flex;
+  }
+  .site-header .version-picker .squid-select-trigger,
+  .site-header .version-picker select {
+    min-height: 26px;
+    min-width: 104px;
+    padding: 4px 23px 4px 8px;
+  }
+  .site-header > .header-actions {
+    align-self: flex-start;
+    gap: 7px;
+    margin-left: auto;
+  }
+  .site-header .header-actions .search-trigger {
+    min-height: 40px;
+    padding: 9px 11px;
+  }
+}
+
 /* Every component route has one honest, interactive product example. */
 .practical-example-section { background: color-mix(in srgb, var(--squid-color-surface) 62%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 4vw, 42px); }
 .practical-example-section > p { max-width: 660px; }
@@ -493,12 +535,12 @@ button { font: revert-layer; }
 .docs-app.components-index-page .content > #components { display: block; padding-top: clamp(64px, 10vh, 120px); }
 .docs-app.components-index-page .content > #components .section-title-row { align-items: end; }
 .home-component-grid { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; }
-.home-component-card { background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
+.home-component-card { aspect-ratio: 1 / 1; background: var(--squid-color-surface); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; text-decoration: none; transition: border-color .18s ease, transform .18s ease; }
 .home-component-card:hover { border-color: var(--blue); transform: translateY(-2px); }
 .home-component-heading { align-items: center; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; padding: 12px 13px; }
 .home-component-heading strong { font-size: 12px; }
 .home-component-heading span { color: var(--muted); font-family: var(--mono); font-size: 8px; }
-.home-component-preview { align-items: center; display: flex; justify-content: center; min-height: 142px; padding: 18px 14px; }
+.home-component-preview { align-items: center; display: flex; flex: 1; justify-content: center; min-height: 0; overflow: hidden; padding: 18px 14px; }
 .home-component-preview > * { max-width: 100%; }
 .home-preview-stack { display: grid; gap: 8px; width: 100%; }
 .home-preview-inline { align-items: center; display: inline-flex; gap: 8px; font-size: 11px; }
@@ -536,7 +578,7 @@ button { font: revert-layer; }
 .chart-example-grid .squid-chart-donut { margin: 4px auto; max-width: 88px; }
 @media (max-width: 560px) { .chart-example-grid { grid-template-columns: 1fr; } }
 @media (max-width: 1100px) { .home-component-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .home-component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-component-preview { min-height: 128px; padding-inline: 11px; } }
+@media (max-width: 760px) { .home-component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .home-component-preview { padding-inline: 11px; } }
 @media (max-width: 480px) { .home-component-grid { grid-template-columns: 1fr; } }
 
 /* Installation cards keep readable foregrounds in both themes. */
